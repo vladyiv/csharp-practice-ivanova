@@ -27,12 +27,12 @@
 
 | Событие | Что должно быть готово | Срок | Дата | Статус |
 |---|---|---|---|---|
-| Занятие 1 | Знакомство с практикой, выбор команды и темы | день 1–2 | 14.12.2026 – 15.12.2026 | ⬜ |
-| **КТ1** | Команда и бронь утверждены, Mark as answer | конец дня 2 | 15.12.2026 | ⬜ |
-| Занятие 2 | Репозиторий и план | день 2–3 | 15.12.2026 – 16.12.2026 | ⬜ |
-| **КТ2** | Репозиторий из шаблона, коллабораторы, два ruleset | конец дня 3 | 16.12.2026 | ⬜ |
-| **КТ3** | PR с `PLAN.md` одобрен `sa-teach` и влит | конец дня 3 | 16.12.2026 | ⬜ |
-| Занятие 3 | Истории и архитектура | день 4–5 | 17.12.2026 – 18.12.2026 | ⬜ |
+| Занятие 1 | Знакомство с практикой, выбор команды и темы | день 1–2 | 14.12.2026 – 15.12.2026 | ✅ |
+| **КТ1** | Команда и бронь утверждены, Mark as answer | конец дня 2 | 15.12.2026 | ✅ |
+| Занятие 2 | Репозиторий и план | день 2–3 | 15.12.2026 – 16.12.2026 | ✅ |
+| **КТ2** | Репозиторий из шаблона, коллабораторы, два ruleset | конец дня 3 | 16.12.2026 | ✅ |
+| **КТ3** | PR с `PLAN.md` одобрен `sa-teach` и влит | конец дня 3 | 16.12.2026 | ✅ |
+| Занятие 3 | Истории и архитектура | день 4–5 | 17.12.2026 – 18.12.2026 | 🔄 |
 | **КТ4** | `STORIES.md` и `ARCHITECTURE.md` влиты | конец дня 5 | 18.12.2026 | ⬜ |
 | **КТ5** | Скелет решения влит, CI зелёный | конец дня 6 | 21.12.2026 | ⬜ |
 | Занятие 4 | Ревью кода, истории веток и тестов; досрочная защита по желанию | один из дней 6–9 | 21.12.2026 – 24.12.2026 | ⬜ |
@@ -49,24 +49,24 @@
 
 ### День 1 — 14.12.2026
 
-- [ ] Решила: соло или пара;
-- [ ] Выбрала тему, проверила, что она свободна
-- [ ] Опубликовала пост [Команда] [Бронь темы] по шаблону
+- [X] Решила: соло или пара;
+- [X] Выбрала тему, проверила, что она свободна
+- [X] Опубликовала пост [Команда] [Бронь темы] по шаблону
 
 ### День 2 — 15.12.2026
 
-- [ ] Получила «Команда утверждена, бронь утверждена», нажала Mark as answer (КТ1)
-- [ ] Создала репозиторий из шаблона, Public
-- [ ] Добавила Collaborators: `sa-teach`, приглашение принято
-- [ ] Настроила слияние: только merge commit, автоудаление веток выключено
-- [ ] Rulesets protect-main и keep-branches активны, пробный push в main отклонён
+- [X] Получила «Команда утверждена, бронь утверждена», нажала Mark as answer (КТ1)
+- [X] Создала репозиторий из шаблона, Public
+- [X] Добавила Collaborators: `sa-teach`, приглашение принято
+- [X] Настроила слияние: только merge commit, автоудаление веток выключено
+- [X] Rulesets protect-main и keep-branches активны, пробный push в main отклонён
 - [ ] Оставила ссылку на репозиторий в треде брони
 
 ### День 3 — 16.12.2026
 
-- [ ] Заполнила роли, даты и задачи в docs/PLAN.md
-- [ ] PR docs/plan с Co-authored-by, ревьюер `sa-teach`
-- [ ] Учла замечания, получила Approve, влила merge commit (КТ2, КТ3)
+- [X] Заполнила роли, даты и задачи в docs/PLAN.md
+- [X] PR docs/plan с Co-authored-by, ревьюер `sa-teach`
+- [X] Учла замечания, получила Approve, влила merge commit (КТ2, КТ3)
 
 ### День 4 — 17.12.2026
 
@@ -82,65 +82,67 @@
 - [ ] Обоснование структур данных и паттернов, раздел тестируемости
 - [ ] PR `docs/architecture` влит (КТ4)
 
-### День 6 — 21.12.2026
+# План работы: Бронирование переговорных
+
+## День 6 — 21.12.2026
 
 - [ ] PR `chore/skeleton`: решение, проекты `Core` / `App` / `Tests`, папки, интерфейсы, CI зелёный (КТ5)
 - [ ] Включена обязательная проверка `build-and-test` в ruleset `protect-main`
-- [ ] Фича: US-01 — Time range — ветка `feature/us-01-time-range`
-- [ ] Модульный тест: US-01 — Time range — ветка `test/us-01-time-range`
-- [ ] Фича: US-02 — Overlap check — ветка `feature/us-02-overlap-check`
-- [ ] Модульный тест: US-02 — Overlap check — ветка `test/us-02-overlap-check`
-- [ ] Фича: US-03 — Rooms — ветка `feature/us-03-rooms`
-- [ ] Модульный тест: US-03 — Rooms — ветка `test/us-03-rooms`
-- [ ] Фича: US-04 — Book a room — ветка `feature/us-04-book-a-room`
-- [ ] Модульный тест: US-04 — Book a room — ветка `test/us-04-book-a-room`
-- [ ] Сценарный тест: TS-01 — TimeRange — ветка `test/scenario-01`
-- [ ] Сценарный тест: TS-02 — Overlaps — ветка `test/scenario-02`
-- [ ] Сценарный тест: TS-03 — Room — ветка `test/scenario-03`
-- [ ] Сценарный тест: TS-04 — Book a room pos — ветка `test/scenario-04`
-- [ ] Сценарный тест: TS-05 — Book a room neg — ветка `test/scenario-05`
+- [ ] Фича: US-01 — Time range — ветка `feature/time-range-overlaps`
+- [ ] Фича: US-02 — Overlaps — ветка `feature/time-range-overlaps`
+- [ ] Модульный тест: US-01 — ветка `feature/time-range-overlaps`
+- [ ] Модульный тест: US-02 — ветка `feature/time-range-overlaps`
+- [ ] Фича: US-03 — Rooms — ветка `feature/rooms-booking`
+- [ ] Фича: US-04 — Book a room — ветка `feature/rooms-booking`
+- [ ] Модульный тест: US-03 — ветка `feature/rooms-booking`
+- [ ] Модульный тест: US-04 — ветка `feature/rooms-booking`
+- [ ] Сценарный тест: TS-01 — ветка `test/scenarios-booking-core`
+- [ ] Сценарный тест: TS-02 — ветка `test/scenarios-booking-core`
+- [ ] Сценарный тест: TS-03 — ветка `test/scenarios-booking-core`
+- [ ] Сценарный тест: TS-04 — ветка `test/scenarios-booking-core`
+- [ ] Сценарный тест: TS-05 — ветка `test/scenarios-booking-core`
 
-### День 7 — 22.12.2026
+## День 7 — 22.12.2026
 
-- [ ] Фича: US-05 — Booking rules — ветка `feature/us-05-booking-rules`
-- [ ] Модульный тест: US-05 — Booking rules — ветка `test/us-05-booking-rules`
-- [ ] Фича: US-06 — Cancel booking — ветка `feature/us-06-cancel-booking`
-- [ ] Модульный тест: US-06 — Cancel booking — ветка `test/us-06-cancel-booking`
-- [ ] Фича: US-07 — Waitlist — ветка `feature/us-07-waitlist`
-- [ ] Модульный тест: US-07 — Waitlist — ветка `test/us-07-waitlist`
-- [ ] Сценарный тест: TS-06 — Booking rules — ветка `test/scenario-06`
-- [ ] Сценарный тест: TS-07 — Cancel booking — ветка `test/scenario-07`
-- [ ] Сценарный тест: TS-08 — Waitlist — ветка `test/scenario-08`
+- [ ] Фича: US-05 — Booking rules — ветка `feature/booking-rules-cancel`
+- [ ] Фича: US-06 — Cancel booking — ветка `feature/booking-rules-cancel`
+- [ ] Модульный тест: US-05 — ветка `feature/booking-rules-cancel`
+- [ ] Модульный тест: US-06 — ветка `feature/booking-rules-cancel`
+- [ ] Фича: US-07 — Waitlist — ветка `feature/waitlist`
+- [ ] Модульный тест: US-07 — ветка `feature/waitlist`
+- [ ] Сценарный тест: TS-06 — ветка `test/scenarios-rules-cancel`
+- [ ] Сценарный тест: TS-07 — ветка `test/scenarios-rules-cancel`
+- [ ] Сценарный тест: TS-08 — ветка `test/scenarios-waitlist`
 - [ ] Промежуточная проверка покрытия `Core` (отчёт в CI → Summary)
 
-### День 8 — 23.12.2026
+## День 8 — 23.12.2026
 
-- [ ] Фича: US-08 — Room selection — ветка `feature/us-08-room-selection`
-- [ ] Модульный тест: US-08 — Room selection — ветка `test/us-08-room-selection`
-- [ ] Фича: US-09 — Recurring series — ветка `feature/us-09-recurring-series`
-- [ ] Модульный тест: US-09 — Recurring series — ветка `test/us-09-recurring-series`
-- [ ] Сценарный тест: TS-09 — Suitability — ветка `test/scenario-09`
-- [ ] Сценарный тест: TS-10 — Room selection — ветка `test/scenario-10`
-- [ ] Сценарный тест: TS-11 — Recurring series — 22 встречи — ветка `test/scenario-11`
-- [ ] Сценарный тест: TS-12 — Expansion — ветка `test/scenario-12`
-- [ ] Сценарный тест: TS-13 — Recurring Exception — N−1 — ветка `test/scenario-13`
+- [ ] Фича: US-08 — Room selection — ветка `feature/room-selection`
+- [ ] Модульный тест: US-08 — ветка `feature/room-selection`
+- [ ] Фича: US-09 — Recurring series — ветка `feature/recurrence`
+- [ ] Модульный тест: US-09 — ветка `feature/recurrence`
+- [ ] Сценарный тест: TS-09 — ветка `test/scenarios-room-selection`
+- [ ] Сценарный тест: TS-10 — ветка `test/scenarios-room-selection`
+- [ ] Сценарный тест: TS-11 — ветка `test/scenarios-recurrence`
+- [ ] Сценарный тест: TS-12 — ветка `test/scenarios-recurrence`
+- [ ] Сценарный тест: TS-13 — ветка `test/scenarios-recurrence`
 
 ## День 9 — 24.12.2026
 
-- [ ] Фича: US-10 — Report — ветка `feature/us-10-report`
-- [ ] Модульный тест: US-10 — Report — ветка `test/us-10-report`
+- [ ] Фича: US-10 — Report — ветка `feature/report`
+- [ ] Модульный тест: US-10 — ветка `feature/report`
 - [ ] Исправление багов — ветка `fix/bugfixes`
-- [ ] Сценарный тест: TS-14 — Report — ветка `test/scenario-14`
+- [ ] Сценарный тест: TS-14 — ветка `test/scenarios-report`
 - [ ] Покрытие строк `Core` не ниже цели (70 %), дописаны недостающие тесты
 - [ ] `ARCHITECTURE.md` и `STORIES.md` сверены с кодом
 - [ ] 🧊 **Code freeze до 23:59:** все фичи влиты в `main`, CI на `main` зелёный
 
-### День 10 — 25.12.2026
+## День 10 — 25.12.2026
 
 - [ ] PR `docs/readme`: описание, скриншоты или примеры вывода, запуск, тесты и покрытие
 - [ ] Самопроверка по чеклисту из README шаблона
 - [ ] Репетиция презентации ≤ 10 минут
-- [ ] **Презентация** 
+- [ ] **Презентация**
 
 *Будет дополняться по ходу разработки.*
 
@@ -148,18 +150,18 @@
 
 ## 4. Бэклог фич
 
-| Фича | История | Ветка | День | PR | Статус |
-|---|---|---|---|---|---|
-| Time range | US-01 | `feature/us-01-time-range` | 6 | — | ⬜ |
-| Overlap check | US-02 | `feature/us-02-overlap-check` | 6 | — | ⬜ |
-| Rooms | US-03 | `feature/us-03-rooms` | 6 | — | ⬜ |
-| Book a room | US-04 | `feature/us-04-book-a-room` | 6 | — | ⬜ |
-| Booking rules | US-05 | `feature/us-05-booking-rules` | 7 | — | ⬜ |
-| Cancel booking | US-06 | `feature/us-06-cancel-booking` | 7 | — | ⬜ |
-| Waitlist | US-07 | `feature/us-07-waitlist` | 7 | — | ⬜ |
-| Room selection | US-08 | `feature/us-08-room-selection` | 8 | — | ⬜ |
-| Recurring series | US-09 | `feature/us-09-recurring-series` | 8 | — | ⬜ |
-| Report | US-10 | `feature/us-10-report` | 9 | — | ⬜ |
+| # | Фича | US | Ветка | День | PR | Статус |
+|---|------|----|-------|------|----|--------|
+| 1 | Time range | US-01 | `feature/time-range-overlaps` | 6 | — | ⬜ |
+| 2 | Overlap check | US-02 | `feature/time-range-overlaps` | 6 | — | ⬜ |
+| 3 | Rooms | US-03 | `feature/rooms-booking` | 6 | — | ⬜ |
+| 4 | Book a room | US-04 | `feature/rooms-booking` | 6 | — | ⬜ |
+| 5 | Booking rules | US-05 | `feature/booking-rules-cancel` | 7 | — | ⬜ |
+| 6 | Cancel booking | US-06 | `feature/booking-rules-cancel` | 7 | — | ⬜ |
+| 7 | Waitlist | US-07 | `feature/waitlist` | 7 | — | ⬜ |
+| 8 | Room selection | US-08 | `feature/room-selection` | 8 | — | ⬜ |
+| 9 | Recurring series | US-09 | `feature/recurrence` | 8 | — | ⬜ |
+| 10 | Report | US-10 | `feature/report` | 9 | — | ⬜ |
 
 *Будет дополняться по ходу разработки.*
 
