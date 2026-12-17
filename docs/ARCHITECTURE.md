@@ -1,28 +1,16 @@
-# Архитектура: <Название проекта>
-
-<!--
-  КАК ЗАПОЛНЯТЬ
-  1. Коротко: 1–2 страницы текста плюс диаграммы. Каждый раздел — несколько предложений или таблица.
-  2. Диаграммы Mermaid: соло ≥ 2, пара ≥ 3. Они должны соответствовать РЕАЛЬНОМУ коду:
-     изменили классы — обновите диаграмму в том же PR.
-  3. Ниже диаграммы нарисованы для учебной темы «Библиотека». Замените их своими.
-     Проверить синтаксис можно на https://mermaid.live.
-  4. На защите вы объясняете каждый класс и каждую стрелку. ИИ помогает, но отвечаете вы.
--->
+# Архитектура: Сервис бронирования переговорных
 
 ## 1. Обзор
 
-<!-- 2–4 предложения: что делает приложение и как устроено в целом. -->
-
-<описание>
+Приложение «Сервис бронирования переговорных» позволяет арендовывать комнаты с необходимой вместительностью и оборудованием на определённое время. Предусмотрены разные сценарии: успешная бронь, отмена брони, конфликт с существующей бронью, отправление заявки в очередь или нарушение правил бронирования. Приложение работает с разовыми операциями бронирования и отмены, серией броней, очередью и отчётами.
 
 ## 2. Структура решения
 
 | Проект | Тип | Ответственность | Зависит от |
 |---|---|---|---|
-| `<Project>.Core` | classlib | Бизнес-логика: модели, правила, сервисы, интерфейсы | — |
-| `<Project>.App` | console / wpf / … | Ввод-вывод, меню, вызов сервисов Core | `Core` |
-| `<Project>.Tests` | xunit / nunit | Модульные и сценарные тесты | `Core` |
+| `Booling.Core` | classlib | Бизнес-логика: модели, правила, сервисы, интерфейсы | — |
+| `Booking.App` | console  | Ввод-вывод, меню, вызов сервисов Core | `Core` |
+| `Booking.Tests` | xUnit | Модульные и сценарные тесты | `Core` |
 
 **Правило зависимостей:** `Core` ни от чего не зависит и не использует `Console`, UI и сеть. `App` и `Tests` зависят от `Core`, а не друг от друга.
 
@@ -31,17 +19,22 @@
 ```mermaid
 flowchart LR
     User(["Пользователь"]) --> Menu
-    subgraph App["Library.App — интерфейс"]
+
+    subgraph App["Booking.App — интерфейс"]
         Menu["ConsoleMenu"]
     end
-    subgraph Core["Library.Core — бизнес-логика"]
-        Service["LoanService"]
-        Domain["Domain: Book, Reader, Loan"]
-        Ports["Интерфейсы: ILoanRepository, TimeProvider"]
-        Storage["Storage: JsonLoanRepository"]
+
+    subgraph Core["Booking.Core — бизнес-логика"]
+        Service["BookingService"]
+        Rules["BookingRules (static)"]
+        Domain["Domain: TimeRange, Room, Booking, WaitlistEntry"]
+        Ports["Интерфейсы: IRoomRepository"]
+        Storage["Storage: InMemoryRoomRepository"]
     end
-    Tests["Library.Tests"] --> Service
+
+    Tests["Booking.Tests"] --> Service
     Menu --> Service
+    Service --> Rules
     Service --> Domain
     Service --> Ports
     Storage -. реализует .-> Ports
@@ -51,40 +44,111 @@ flowchart LR
 
 ```mermaid
 classDiagram
-    class Book {
-        +string Isbn
-        +string Title
-        +int CopiesAvailable
+    class TimeRange {
+        <<readonly record struct>>
+        +DateOnly Date
+        +TimeOnly Start
+        +TimeOnly End
+        +Overlaps(TimeRange other) bool
     }
-    class Reader {
-        +string Id
+
+    class Equipment {
+        <<flags enum>>
+        +None
+        +Projector
+        +Board
+    }
+
+    class BookingStatus {
+        <<enum>>
+        +Active
+        +Cancelled
+        +Completed
+    }
+
+    class BookingResult {
+        <<enum>>
+        +Success
+        +Conflict
+        +OutsideWorkingHours
+        +ExceedsMaxDuration
+        +InPast
+        +NoSuitableRoom
+    }
+
+    class Room {
         +string Name
+        +int Capacity
+        +Equipment Equipment
+        +Matches(int capacity, Equipment eq) bool
     }
-    class Loan {
+
+    class Booking {
+        +int Id
+        +string RoomName
+        +TimeRange Range
+        +string User
+        +BookingStatus Status
+        +TryCancel() bool
+    }
+
+    class WaitlistEntry {
         <<record>>
-        +Guid Id
-        +string Isbn
-        +string ReaderId
-        +DateTimeOffset DueAt
-        +IsOverdue(DateTimeOffset now) bool
+        +string RoomName
+        +TimeRange Range
+        +int Capacity
+        +Equipment Equipment
+        +string User
     }
-    class ILoanRepository {
+
+    class IRoomRepository {
         <<interface>>
-        +Add(Loan loan)
-        +FindByReader(string readerId) IReadOnlyList~Loan~
+        +Add(Room room)
+        +Get(string name) Room?
+        +All() IReadOnlyList~Room~
     }
-    class LoanService {
-        -ILoanRepository repository
+
+    class InMemoryRoomRepository {
+        +Add(Room room)
+        +Get(string name) Room?
+        +All() IReadOnlyList~Room~
+    }
+
+    class BookingService {
+        -IRoomRepository rooms
+        -List~Booking~ bookings
+        -Queue~WaitlistEntry~ waitlist
         -TimeProvider clock
-        +Issue(string isbn, string readerId) Loan
-        +Overdue() IEnumerable~Loan~
+        +Create(string roomName, TimeRange range, string user) BookingResult
+        +Cancel(int bookingId) bool
+        +GetUtilization(string roomName, DateOnly from, DateOnly to) (int occupied, int available)
     }
-    class LoanLimitExceededException
-    LoanService --> ILoanRepository : хранит выдачи
-    LoanService ..> Loan : создаёт
-    LoanService ..> LoanLimitExceededException : бросает
-    Reader "1" --> "0..3" Loan
-    Book "1" --> "*" Loan
+
+    class BookingRules {
+        <<static>>
+        +WithinWorkingHours(TimeRange r) bool
+        +WithinMaxDuration(TimeRange r, TimeSpan max) bool
+        +NotInPast(TimeRange r, DateTimeOffset now) bool
+    }
+
+    class RecurrenceRule {
+        +Expand(DateOnly from, DateOnly to) IEnumerable~TimeRange~
+        +RolloverIfWeekend(DateOnly d) DateOnly
+    }
+
+    class ConsoleMenu {
+        +Run()
+    }
+
+    IRoomRepository <|.. InMemoryRoomRepository
+    ConsoleMenu --> BookingService : вызывает
+    BookingService --> IRoomRepository : хранит комнаты
+    BookingService --> Booking : создаёт
+    BookingService --> WaitlistEntry : очередь
+    BookingService --> BookingRules : проверяет
+    BookingService --> BookingResult : возвращает
+    BookingService --> TimeProvider : время
+    RecurrenceRule --> TimeRange : разворачивает
 ```
 
 ## 5. Ключевой сценарий
@@ -93,47 +157,60 @@ classDiagram
 
 ```mermaid
 sequenceDiagram
-    actor U as Читатель
+    actor U as Клиент
     participant M as ConsoleMenu
-    participant S as LoanService
-    participant R as ILoanRepository
-    U->>M: «Взять книгу»
-    M->>S: Issue(isbn, readerId)
-    S->>R: FindByReader(readerId)
-    R-->>S: активные выдачи
-    alt меньше 3 книг
-        S->>R: Add(loan)
-        S-->>M: Loan
-        M-->>U: «Вернуть до 15.09»
-    else лимит исчерпан
-        S-->>M: LoanLimitExceededException
-        M-->>U: «Лимит — 3 книги»
+    participant S as BookingService
+    participant Repo as IRoomRepository
+    participant WL as Waitlist (Queue)
+    U->>M: «Забронировать комнату»
+    M->>S: Create(roomName, range, user)
+    S->>Repo: Get(roomName)
+    Repo-->>S: Room
+    S->>S: BookingRules.WithinWorkingHours(range)
+    S->>S: BookingRules.WithinMaxDuration(range, 4h)
+    S->>S: BookingRules.NotInPast(range, clock)
+    alt правила нарушены
+        S-->>M: BookingResult.OutsideWorkingHours / ExceedsMaxDuration / InPast
+        M-->>U: «Нарушены правила брони»
+    else правила ок
+        S->>S: проверка пересечений с bookings (Overlaps)
+        alt конфликт
+            S->>WL: Enqueue(WaitlistEntry)
+            S-->>M: BookingResult.Conflict
+            M-->>U: «Комната занята, вы в очереди»
+        else свободно
+            S->>S: создаёт Booking (Status = Active)
+            S-->>M: BookingResult.Success
+            M-->>U: «Бронь создана»
+        end
     end
 ```
 
 ## 6. Состояния
 
-<!-- Для тем с состояниями (игры, автоматы, заказы, лифты) — диаграмма состояний ключевой сущности.
-     Если состояний нет, раздел можно удалить. -->
-
 ```mermaid
 stateDiagram-v2
-    [*] --> Available
-    Available --> Loaned: Issue
-    Available --> Reserved: Reserve
-    Reserved --> Loaned: Issue
-    Loaned --> Available: Return
-    Loaned --> Overdue: срок истёк
-    Overdue --> Available: Return + штраф
+    [*] --> Active: Create (свободно)
+    Active --> Cancelled: Cancel (TryCancel)
+    Active --> Completed: время прошло (TimeProvider)
+    Cancelled --> [*]
+    Completed --> [*]
 ```
 
 ## 7. Структуры данных и алгоритмы
 
 | Где | Что выбрано | Почему | Сложность |
 |---|---|---|---|
-| <Поиск выдач по читателю> | `Dictionary<string, List<Loan>>` | <быстрый доступ по ключу> | O(1) |
-| <Очередь резерва> | `Queue<string>` | <первым пришёл — первым получил> | O(1) |
-| | | | |
+| Хранение комнат | `List<Room>` в `InMemoryRoomRepository` | Мало комнат, поиск по имени линейный | O(n) |
+| Хранение броней | `List<Booking>` в `BookingService` | Мало броней, проверка пересечений линейная | O(n) |
+| Поиск комнаты по имени | `List<Room>.FirstOrDefault(r => r.Name == name)` | Просто, без лишних структур | O(n) |
+| Проверка пересечений | `bookings.Any(b => b.RoomName == roomName && b.Status == Active && b.Range.Overlaps(range))` | Линейный проход по активным броням | O(n) |
+| Лист ожидания | `Queue<WaitlistEntry>` | FIFO: первым пришёл — первым получил слот | O(1) |
+| Выдача слота из очереди | `while (queue.Count > 0) { WaitlistEntry e = queue.Dequeue(); if (e.IsSuitable(room)) return e; }` | Пропуск неподходящих заявок в порядке очереди | O(n) |
+| Подбор комнаты | `rooms.FirstOrDefault(r => r.Matches(capacity, eq))` | Линейный поиск по комнатам | O(n) |
+| Развёртка серии | `yield return` | Не выдаёт бесконечную серию, экономит память | O(n)|
+| Исключения серии | `HashSet<DateOnly>`; `if (excluded.Contains(date)){...}` | Быстро и просто| O(1) |
+| Отчёт о загрузке | Подсчёт по `List<Booking>` за период | Простой проход | O(n) |
 
 ## 8. Паттерны и принципы
 
@@ -169,11 +246,3 @@ stateDiagram-v2
 |---|---|---|---|
 | 1 | <Храним состояние в JSON> | <SQLite, CSV> | <Без внешних зависимостей, легко читать глазами> |
 | 2 | | | |
-
-## 12. Кто за что отвечает
-
-<!-- Для пары: какие модули и классы чьи. Соло: удалите раздел. -->
-
-| Модуль или класс | Ответственный |
-|---|---|
-| | @<логин> |
