@@ -322,3 +322,17 @@ stateDiagram-v2
 | 9 | Подбор комнаты — `IRoomSelector` + `Room.Matches` | Сортировка по вместимости | Берётся первая подходящая комната, поэтому сортировка не нужна |
 | 10 | Отмена брони — `bool` (`Cancel` / `TryCancel`) | `InvalidOperationException` при повторной отмене | Повторная отмена и несуществующий id — ожидаемые ситуации, для них не требуется исключений |
 | 11 | Оборудование — Флаги `enum Equipment` | `HashSet<string>` / `List<string>` | Комната имеет фиксированный набор характеристик; флаги дают компактную проверку |
+
+## 12. Кто за что отвечает
+
+| Модуль или класс | Ответственный |
+|---|---|
+| **Domain** — `TimeRange`, `Room`, `Booking`, `WaitlistEntry`, `RoomRequirements`, `Equipment`, `BookingStatus`, `WaitlistEntryStatus`, `UtilizationReport`, `BookingResult` | @vladyiv |
+| **Rules** — `BookingRules` | @vladyiv |
+| **Services** — `BookingService`, `Waitlist`, `RoomSelector`, `ReportService` | @vladyiv |
+| **Storage** — `IRoomRepository`, `InMemoryRoomRepository` | @vladyiv |
+| **Recurrence** — `RecurrenceRule` | @vladyiv |
+| **Booking.App** — `Program.cs` | @vladyiv |
+| **Booking.Tests** — модульные тесты (`TimeRange`, `Room`, `BookingRules`, `RecurrenceRule`, `Room.Matches`) | @vladyiv |
+| **Booking.Tests / Scenarios** — сценарные тесты `TS-01…TS-16` | @vladyiv |
+| **Инфраструктура** — `chore/skeleton`, `STORIES.md`, `ARCHITECTURE.md`, `README.md` | @vladyiv |
