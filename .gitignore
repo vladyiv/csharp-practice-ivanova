@@ -485,3 +485,7 @@ $RECYCLE.BIN/
 .env
 *.env
 secrets.json
+bin/
+obj/
+.vs/
+*.user
