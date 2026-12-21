@@ -54,7 +54,7 @@ jobs:
     env:
       # Цель по покрытию строк проекта Core, в процентах: соло — 70, ПАРА — ПОСТАВЬТЕ 80.
       # Если покрытие ниже цели, в Summary появится предупреждение (сборка не падает).
-      COVERAGE_TARGET: 1
+      COVERAGE_TARGET: 70
       # Убрать приветствие и телеметрию dotnet из логов.
       DOTNET_NOLOGO: true
       DOTNET_CLI_TELEMETRY_OPTOUT: true
@@ -77,11 +77,11 @@ jobs:
           fi
 
       # 3. Установить .NET 10 SDK.
-      - name: Setup .NET 10
+      - name: Setup .NET 11
         if: steps.solution.outputs.file != ''
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       # 4. Собрать решение в Release. Ошибка компиляции — красный ❌.
       - name: Build
