@@ -8,7 +8,7 @@ namespace Booking.Tests.UnitTests
 
         [Theory]
         [Trait("UserStory", "US-01")]
-        [Trait("TestStory", "TS-01 TimeRange")]
+        [Trait("TestStory", "TS-01 Time range")]
         [InlineData(10, 0, 11, 0)]
         public void StartBeforeEnd_Validation(int startHours, int startMinutes, int endHours, int endMinutes)
         {
@@ -21,7 +21,7 @@ namespace Booking.Tests.UnitTests
 
         [Theory]
         [Trait("UserStory", "US-01")]
-        [Trait("TestStory", "TS-01 TimeRange")]
+        [Trait("TestStory", "TS-01 Time range")]
         [InlineData(11, 0, 10, 0)]
         [InlineData(10, 0, 10, 0)]
         public void StartNotBeforeEnd_Exception(int startHours, int startMinutes, int endHours, int endMinutes)
