@@ -12,7 +12,7 @@ namespace Booking.Tests.UnitTests
         [InlineData(10, 0, 11, 0)]
         public void StartBeforeEnd_Validation(int startHours, int startMinutes, int endHours, int endMinutes)
         {
-            var range = new TimeRange(Date, new TimeOnly(startHours, startMinutes), new TimeOnly(endHours, endMinutes));
+            TimeRange range = new TimeRange(Date, new TimeOnly(startHours, startMinutes), new TimeOnly(endHours, endMinutes));
 
             Assert.Equal(Date, range.Date);
             Assert.Equal(new TimeOnly(startHours, startMinutes), range.Start);
