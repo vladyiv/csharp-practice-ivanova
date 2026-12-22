@@ -88,16 +88,16 @@
 
 - [X] PR `chore/skeleton`: решение, проекты `Core` / `App` / `Tests`, папки, интерфейсы, CI зелёный (КТ5)
 - [X] Включена обязательная проверка `build-and-test` в ruleset `protect-main`
-- [ ] Фича: US-01 — Time range — ветка `feature/time-range-overlaps`
-- [ ] Фича: US-02 — Overlaps — ветка `feature/time-range-overlaps`
-- [ ] Модульный тест: US-01 — TS-01 — ветка `feature/time-range-overlaps`
-- [ ] Модульный тест: US-02 — TS-02 — ветка `feature/time-range-overlaps`
-- [ ] Фича: US-03 — Rooms — ветка `feature/rooms-booking`
-- [ ] Фича: US-04 — Book a room — ветка `feature/rooms-booking`
-- [ ] Модульный тест: US-03 — TS-03 — ветка `feature/rooms-booking`
-- [ ] Модульный тест: US-04 — Booking — ветка `feature/rooms-booking`
-- [ ] Сценарный тест: TS-04 — ветка `feature/rooms-booking`
-- [ ] Сценарный тест: TS-05 — ветка `feature/rooms-booking`
+- [X] Фича: US-01 — Time range — ветка `feature/time-range-overlaps`
+- [X] Фича: US-02 — Overlaps — ветка `feature/time-range-overlaps`
+- [X] Модульный тест: US-01 — TS-01 — ветка `feature/time-range-overlaps`
+- [X] Модульный тест: US-02 — TS-02 — ветка `feature/time-range-overlaps`
+- [X] Фича: US-03 — Rooms — ветка `feature/rooms-booking`
+- [X] Фича: US-04 — Book a room — ветка `feature/rooms-booking`
+- [X] Модульный тест: US-03 — TS-03 — ветка `feature/rooms-booking`
+- [X] Модульный тест: US-04 — Booking — ветка `feature/rooms-booking`
+- [X] Сценарный тест: TS-04 — ветка `feature/rooms-booking`
+- [X] Сценарный тест: TS-05 — ветка `feature/rooms-booking`
 
 ## День 7 — 22.12.2026
 
