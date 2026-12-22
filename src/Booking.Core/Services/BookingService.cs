@@ -1,7 +1,36 @@
 ﻿using Booking.Core.Domain;
 using Booking.Core.Storage;
-using Booking.Core.Rules;
 
 namespace Booking.Core.Services;
 
-public class BookingService : IBookingService { }
+public sealed class BookingService : IBookingService
+{
+    private readonly IRoomRepository _rooms;
+    private readonly List<RoomBooking> _bookings = new();
+    private readonly TimeProvider _clock;
+    private int _nextBookingId = 1;
+
+    public BookingService(IRoomRepository rooms, TimeProvider clock)
+    {
+        _rooms = rooms;
+        _clock = clock;
+    }
+
+    public BookingResult Create(string roomName, TimeRange range, string user)
+    {
+        Room room = _rooms.Get(roomName)!;
+        if (room is null)
+            return BookingResult.NoSuitableRoom;
+
+        bool hasConflict = _bookings.Any(b => b.RoomName == roomName && b.Status == BookingStatus.Active && b.Range.Overlaps(range));
+
+        if (hasConflict)
+            return BookingResult.Conflict;
+
+        RoomBooking booking = new RoomBooking($"B-{_nextBookingId++}", roomName, range, user);
+        _bookings.Add(booking);
+        return BookingResult.Success;
+    }
+
+    public IReadOnlyList<RoomBooking> AllBookings() => _bookings;
+}

@@ -1,3 +1,8 @@
 ﻿namespace Booking.Core.Domain;
 
-public enum BookingStatus { }
+public enum BookingStatus
+{
+    Active,
+    Cancelled,
+    Completed
+}

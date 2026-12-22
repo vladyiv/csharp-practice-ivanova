@@ -1,7 +1,4 @@
 ﻿using Booking.Core.Domain;
-using System;
-using System.Collections.Generic;
-using Booking.Core.Domain;
 
 namespace Booking.Tests.UnitTests
 {
@@ -11,7 +8,7 @@ namespace Booking.Tests.UnitTests
 
         [Theory]
         [Trait("UserStory", "US-02")]
-        [Trait("TestStory", "TS-02")]
+        [Trait("TestStory", "TS-02 Overlaps")]
         [InlineData(10, 0, 11, 0, 11, 0, 12, 0, false)]
         [InlineData(10, 0, 11, 0, 10, 30, 11, 30, true)]
         [InlineData(10, 0, 12, 0, 10, 30, 11, 0, true)]
