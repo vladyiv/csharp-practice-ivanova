@@ -6,6 +6,7 @@ namespace Booking.Tests.UnitTests;
 public class BookingRulesTests
 {
     private static readonly DateOnly Date = new DateOnly(2026, 12, 15);
+    private static TimeRange range = new TimeRange(Date, new TimeOnly(10, 0), new TimeOnly(11, 0));
 
     [Theory]
     [Trait("UserStory", "US-05")]
@@ -43,5 +44,31 @@ public class BookingRulesTests
         DateTimeOffset now = new DateTimeOffset(2026, 12, 15, 12, 0, 0, TimeSpan.Zero);
 
         Assert.Equal(expected, BookingRules.NotInPast(range, now));
+    }
+    [Fact]
+    [Trait("UserStory", "US-06")]
+    [Trait("TestStory", "TS-07 Cancel with various statuses")]
+    public void TryCancel_Active_ReturnsTrue()
+    {
+        RoomBooking booking = new RoomBooking("B-1", "R-1", range, "user-1");
+
+        bool result = booking.TryCancel();
+
+        Assert.True(result);
+        Assert.Equal(BookingStatus.Cancelled, booking.Status);
+    }
+
+    [Fact]
+    [Trait("UserStory", "US-06")]
+    [Trait("TestStory", "TS-07 Cancel with various statuses")]
+    public void TryCancel_Cancelled_ReturnsFalse()
+    {
+        RoomBooking booking = new RoomBooking("B-1", "R-1", range, "user-1");
+        booking.TryCancel();
+
+        bool result = booking.TryCancel();
+
+        Assert.False(result);
+        Assert.Equal(BookingStatus.Cancelled, booking.Status);
     }
 }
