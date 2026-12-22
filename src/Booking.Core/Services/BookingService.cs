@@ -18,16 +18,16 @@ public sealed class BookingService : IBookingService
 
     public BookingResult Create(string roomName, TimeRange range, string user)
     {
-        var room = _rooms.Get(roomName);
+        Room room = _rooms.Get(roomName)!;
         if (room is null)
             return BookingResult.NoSuitableRoom;
 
-        var hasConflict = _bookings.Any(b => b.RoomName == roomName && b.Status == BookingStatus.Active && b.Range.Overlaps(range));
+        bool hasConflict = _bookings.Any(b => b.RoomName == roomName && b.Status == BookingStatus.Active && b.Range.Overlaps(range));
 
         if (hasConflict)
             return BookingResult.Conflict;
 
-        var booking = new RoomBooking($"B-{_nextBookingId++}", roomName, range, user);
+        RoomBooking booking = new RoomBooking($"B-{_nextBookingId++}", roomName, range, user);
         _bookings.Add(booking);
         return BookingResult.Success;
     }

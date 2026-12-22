@@ -1,7 +1,4 @@
 ﻿using Booking.Core.Domain;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Booking.Tests.UnitTests;
 
@@ -11,11 +8,10 @@ public class BookingTests
 
     [Fact]
     [Trait("UserStory", "US-04")]
-    [Trait("TestStory", "TS-04")]
-    public void CreateActiveBooking()
+    [Trait("TestStory", "TS-04 Successful Booking (unit)")]
+    public void Create_ActiveBooking()
     {
         TimeRange range = new TimeRange(Date, new TimeOnly(10, 0), new TimeOnly(11, 0));
-
         RoomBooking booking = new RoomBooking("B-1", "R-1", range, "user-1");
 
         Assert.Equal("B-1", booking.Id);
