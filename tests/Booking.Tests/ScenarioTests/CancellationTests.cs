@@ -7,7 +7,7 @@ namespace Booking.Tests.ScenarioTests;
 
 public class CancellationTests
 {
-    private static readonly DateOnly Date = new(2026, 12, 15);
+    private static readonly DateOnly Date = new DateOnly(2026, 12, 15);
     private static TimeRange range = new TimeRange(Date, new TimeOnly(10, 0), new TimeOnly(11, 0));
 
     private static BookingService CreateService()
