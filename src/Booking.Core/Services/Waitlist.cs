@@ -24,7 +24,6 @@ public class Waitlist : IWaitlist
                 return entry;
             }
         }
-
         return null;
     }
 }

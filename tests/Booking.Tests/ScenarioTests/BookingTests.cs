@@ -13,8 +13,9 @@ public class BookingTests
     {
         InMemoryRoomRepository repo = new InMemoryRoomRepository();
         repo.Add(new Room("R-1", 4, Equipment.None));
+        Waitlist waitlist = new Waitlist();
         FakeTimeProvider clock = new FakeTimeProvider(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
-        return new BookingService(repo, clock);
+        return new BookingService(repo, waitlist, clock);
     }
 
     [Fact]

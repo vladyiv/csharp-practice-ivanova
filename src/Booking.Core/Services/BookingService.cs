@@ -7,13 +7,15 @@ namespace Booking.Core.Services;
 public class BookingService : IBookingService
 {
     private readonly IRoomRepository _rooms;
+    private readonly IWaitlist _waitlist;
     private readonly List<RoomBooking> _bookings = new List<RoomBooking>();
     private readonly TimeProvider _clock;
     private int _nextBookingId = 1;
 
-    public BookingService(IRoomRepository rooms, TimeProvider clock)
+    public BookingService(IRoomRepository rooms, IWaitlist waitlist, TimeProvider clock)
     {
         _rooms = rooms;
+        _waitlist = waitlist;
         _clock = clock;
     }
 
@@ -52,7 +54,21 @@ public class BookingService : IBookingService
         if (booking is null)
             return false;
 
-        return booking.TryCancel();
+        bool cancelled = booking.TryCancel();
+        if (!cancelled)
+            return false;
+
+        Room? room = _rooms.Get(booking.RoomName);
+        if (room is not null)
+        {
+            WaitlistEntry? entry = _waitlist.TryAssignSlot(room, booking.Range);
+            if (entry is not null)
+            {
+                RoomBooking newBooking = new RoomBooking($"B-{_nextBookingId++}", booking.RoomName, booking.Range, entry.User);
+                _bookings.Add(newBooking);
+            }
+        }
+        return true;
     }
 
     public IReadOnlyList<RoomBooking> AllBookings() => _bookings;
