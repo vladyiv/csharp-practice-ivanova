@@ -1,6 +1,7 @@
 ﻿using Booking.Core.Domain;
 using Booking.Core.Services;
 using Booking.Core.Storage;
+using Microsoft.Extensions.Time.Testing;
 
 namespace Booking.Tests.ScenarioTests
 {
@@ -12,7 +13,8 @@ namespace Booking.Tests.ScenarioTests
         {
             InMemoryRoomRepository repo = new InMemoryRoomRepository();
             repo.Add(new Room("R-1", 4, Equipment.None));
-            return new BookingService(repo, TimeProvider.System);
+            FakeTimeProvider clock = new FakeTimeProvider(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
+            return new BookingService(repo, clock);
         }
 
         [Fact]

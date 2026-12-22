@@ -1,4 +1,5 @@
 ﻿using Booking.Core.Domain;
+using Booking.Core.Rules;
 using Booking.Core.Storage;
 
 namespace Booking.Core.Services;
@@ -18,14 +19,18 @@ public sealed class BookingService : IBookingService
 
     public BookingResult Create(string roomName, TimeRange range, string user)
     {
+        if (!BookingRules.NotInPast(range, _clock.GetUtcNow())) return BookingResult.InPast;
+
+        if (!BookingRules.WithinWorkingHours(range)) return BookingResult.OutsideWorkingHours;
+
+        if (!BookingRules.WithinMaxDuration(range)) return BookingResult.ExceedsMaxDuration;
+
         Room room = _rooms.Get(roomName)!;
-        if (room is null)
-            return BookingResult.NoSuitableRoom;
+        if (room is null) return BookingResult.NoSuitableRoom;
 
         bool hasConflict = _bookings.Any(b => b.RoomName == roomName && b.Status == BookingStatus.Active && b.Range.Overlaps(range));
 
-        if (hasConflict)
-            return BookingResult.Conflict;
+        if (hasConflict) return BookingResult.Conflict;
 
         RoomBooking booking = new RoomBooking($"B-{_nextBookingId++}", roomName, range, user);
         _bookings.Add(booking);
