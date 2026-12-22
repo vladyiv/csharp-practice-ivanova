@@ -58,4 +58,23 @@ public class WaitlistTests
         Assert.Equal("user-2", reassigned.User);
         Assert.Equal(range, reassigned.Range);
     }
+
+    [Fact]
+    [Trait("UserStory", "US-07")]
+    [Trait("TestStory", "TS-09 Skip unsuitable assigns")]
+    public void Cancel_SkipsUnsuitableAssigns()
+    {
+        (BookingService service, Waitlist waitlist) = CreateService();
+        service.Create("R-1", range, "user-1");
+        RoomBooking firstBooking = service.AllBookings()[0];
+
+        waitlist.Enqueue("R-1", range, 10, Equipment.None, "user-big");
+        waitlist.Enqueue("R-1", range, 4, Equipment.None, "user-small");
+
+        service.Cancel(firstBooking.Id);
+
+        Assert.Equal(2, service.AllBookings().Count);
+        RoomBooking reassigned = service.AllBookings()[1];
+        Assert.Equal("user-small", reassigned.User);
+    }
 }
