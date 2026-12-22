@@ -37,5 +37,23 @@ public class BookingService : IBookingService
         return BookingResult.Success;
     }
 
+    public bool Cancel(string bookingId)
+    {
+        RoomBooking? booking = null;
+        foreach (RoomBooking b in _bookings)
+        {
+            if (b.Id == bookingId)
+            {
+                booking = b;
+                break;
+            }
+        }
+
+        if (booking is null)
+            return false;
+
+        return booking.TryCancel();
+    }
+
     public IReadOnlyList<RoomBooking> AllBookings() => _bookings;
 }
