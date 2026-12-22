@@ -4,10 +4,10 @@ using Booking.Core.Storage;
 
 namespace Booking.Core.Services;
 
-public sealed class BookingService : IBookingService
+public class BookingService : IBookingService
 {
     private readonly IRoomRepository _rooms;
-    private readonly List<RoomBooking> _bookings = new();
+    private readonly List<RoomBooking> _bookings = new List<RoomBooking>();
     private readonly TimeProvider _clock;
     private int _nextBookingId = 1;
 

@@ -4,7 +4,7 @@ namespace Booking.Tests.UnitTests
 {
     public class OverlapsTests
     {
-        private static readonly DateOnly Date = new(2026, 12, 15);
+        private static readonly DateOnly Date = new DateOnly(2026, 12, 15);
 
         [Theory]
         [Trait("UserStory", "US-02")]

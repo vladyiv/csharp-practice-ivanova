@@ -4,7 +4,7 @@ namespace Booking.Core.Storage;
 
 public class InMemoryRoomRepository : IRoomRepository
 {
-    private readonly List<Room> _rooms = new();
+    private readonly List<Room> _rooms = new List<Room>();
 
     public void Add(Room room) => _rooms.Add(room);
 

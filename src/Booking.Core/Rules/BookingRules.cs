@@ -4,8 +4,8 @@ namespace Booking.Core.Rules;
 
 public static class BookingRules
 {
-    public static readonly TimeOnly WorkStart = new(9, 0);
-    public static readonly TimeOnly WorkEnd = new(18, 0);
+    public static readonly TimeOnly WorkStart = new TimeOnly(9, 0);
+    public static readonly TimeOnly WorkEnd = new TimeOnly(18, 0);
     public static readonly TimeSpan MaxDuration = TimeSpan.FromHours(4);
 
     public static bool WithinWorkingHours(TimeRange range) => range.Start >= WorkStart && range.End <= WorkEnd;
