@@ -16,4 +16,21 @@ public class RoomBooking
         User = user;
         Status = BookingStatus.Active;
     }
+    public bool TryCancel()
+    {
+        if (Status != BookingStatus.Active)
+            return false;
+
+        Status = BookingStatus.Cancelled;
+        return true;
+    }
+
+    public bool TryComplete()
+    {
+        if (Status != BookingStatus.Active)
+            return false;
+
+        Status = BookingStatus.Completed;
+        return true;
+    }
 }
