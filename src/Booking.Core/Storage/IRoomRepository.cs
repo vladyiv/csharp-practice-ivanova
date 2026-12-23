@@ -2,4 +2,9 @@
 
 namespace Booking.Core.Storage;
 
-public interface IRoomRepository { }
+public interface IRoomRepository
+{
+    void Add(Room room);
+    Room? Get(string name);
+    IReadOnlyList<Room> All();
+}

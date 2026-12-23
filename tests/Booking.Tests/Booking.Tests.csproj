@@ -23,4 +23,9 @@
     <ProjectReference Include="..\..\src\Booking.Core\Booking.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+	<Folder Include="ScenarioTests\" />
+    <Folder Include="TestResults\" />
+  </ItemGroup>
+
 </Project>
