@@ -18,8 +18,9 @@ public class WaitlistTests
         InMemoryRoomRepository repo = new InMemoryRoomRepository();
         repo.Add(new Room("R-1", 6, Equipment.None));
         Waitlist waitlist = new Waitlist();
+        RoomSelector roomSelector = new RoomSelector(repo);
         FakeTimeProvider clock = new FakeTimeProvider(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
-        BookingService service = new BookingService(repo, waitlist, clock);
+        BookingService service = new BookingService(repo, waitlist, roomSelector, clock);
         return (service, waitlist);
     }      
 
