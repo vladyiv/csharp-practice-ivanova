@@ -15,8 +15,10 @@ namespace Booking.App
             repo.Add(new Room("R-3", 10, Equipment.VideoConference | Equipment.Board));
 
             Waitlist waitlist = new Waitlist();
-            FakeTimeProvider clock = new FakeTimeProvider(new DateTimeOffset(2026, 12, 23, 0, 0, 0, TimeSpan.Zero));
-            BookingService service = new BookingService(repo, waitlist, clock);
+            IRoomSelector selector = new RoomSelector(repo);
+            TimeProvider clock = TimeProvider.System;
+
+            BookingService service = new BookingService(repo, waitlist, selector, clock);
 
             ConsoleMenu menu = new ConsoleMenu(service, waitlist, repo);
             menu.Run();

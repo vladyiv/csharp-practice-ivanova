@@ -103,7 +103,10 @@ public class ConsoleMenu
         Console.Write("Введите количество человек: ");
         int capacity = Convert.ToInt32(Console.ReadLine());
 
-        BookingResult result = _bookings.Create(roomName, range, username);
+        Equipment eq = Equipment.None;
+
+        RoomRequirements req = new RoomRequirements(capacity, eq);
+        BookingResult result = _bookings.CreateByRequirements(req, range, username);
         Console.WriteLine($"Результат: {result}");
 
         if (result == BookingResult.Success)
