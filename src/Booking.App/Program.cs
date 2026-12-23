@@ -12,7 +12,7 @@ namespace Booking.App
             InMemoryRoomRepository repo = new InMemoryRoomRepository();
             repo.Add(new Room("R-1", 4, Equipment.None));
             repo.Add(new Room("R-2", 6, Equipment.Projector));
-            repo.Add(new Room("R-3", 10, Equipment.None | Equipment.Board));
+            repo.Add(new Room("R-3", 10, Equipment.VideoConference | Equipment.Board));
 
             Waitlist waitlist = new Waitlist();
             FakeTimeProvider clock = new FakeTimeProvider(new DateTimeOffset(2026, 12, 23, 0, 0, 0, TimeSpan.Zero));
