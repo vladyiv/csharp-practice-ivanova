@@ -150,13 +150,13 @@
 
 | # | Фича | US | Ветка | День | PR | Статус |
 |---|------|----|-------|------|----|--------|
-| 1 | Time range | US-01 | `feature/time-range-overlaps` | 6 | — | ⬜ |
-| 2 | Overlap check | US-02 | `feature/time-range-overlaps` | 6 | — | ⬜ |
-| 3 | Rooms | US-03 | `feature/rooms-booking` | 6 | — | ⬜ |
-| 4 | Book a room | US-04 | `feature/rooms-booking` | 6 | — | ⬜ |
-| 5 | Booking rules | US-05 | `feature/booking-rules-cancel` | 7 | — | ⬜ |
-| 6 | Cancel booking | US-06 | `feature/booking-rules-cancel` | 7 | — | ⬜ |
-| 7 | Waitlist | US-07 | `feature/waitlist` | 7 | — | ⬜ |
+| 1 | Time range | US-01 | `feature/time-range-overlaps` | 6 | — | ✅ |
+| 2 | Overlap check | US-02 | `feature/time-range-overlaps` | 6 | — | ✅ |
+| 3 | Rooms | US-03 | `feature/rooms-booking` | 6 | — | ✅ |
+| 4 | Book a room | US-04 | `feature/rooms-booking` | 6 | — | ✅ |
+| 5 | Booking rules | US-05 | `feature/booking-rules-cancel` | 7 | — | ✅ |
+| 6 | Cancel booking | US-06 | `feature/booking-rules-cancel` | 7 | — | ✅ |
+| 7 | Waitlist | US-07 | `feature/waitlist` | 7 | — | ✅ |
 | 8 | Room selection | US-08 | `feature/room-selection` | 8 | — | ⬜ |
 | 9 | Recurring series | US-09 | `feature/recurrence` | 8 | — | ⬜ |
 | 10 | Report | US-10 | `feature/report` | 9 | — | ⬜ |
