@@ -100,8 +100,55 @@ public class ConsoleMenu
         string rawEnd = Console.ReadLine();
         TimeRange range = TimeRangeConverter(date, rawStart, rawEnd);
 
-        BookingResult result = _bookings.Create(roomName!, range, username);
+        Console.Write("Введите количество человек: ");
+        int capacity = Convert.ToInt32(Console.ReadLine());
+
+        BookingResult result = _bookings.Create(roomName, range, username);
         Console.WriteLine($"Результат: {result}");
+
+        if (result == BookingResult.Success)
+        {
+            Console.WriteLine("Ваша бронь:");
+            IReadOnlyList<RoomBooking> all = _bookings.AllBookings();
+            RoomBooking last = all[all.Count - 1];
+            Console.WriteLine($"{last.Id} | {last.RoomName} | {last.Range.Date}, {last.Range.Start} - {last.Range.End} | {last.User} | {last.Status}");
+            return;
+        }
+
+        if (result == BookingResult.Conflict)
+        {
+            Console.WriteLine("Ваша бронь пересеклась с другой имеющейся бронью.");
+            Console.WriteLine("1 - Перенести бронь");
+            Console.WriteLine("2 - Встать в очередь");
+            Console.WriteLine("3 - Отменить оформление брони");
+            switch (Console.ReadLine())
+            {
+                case "1":
+                    Console.Write("Введите начало брони (HH:MM): ");
+                    rawStart = Console.ReadLine();
+                    Console.Write("Введите окончание брони (HH:MM): ");
+                    rawEnd = Console.ReadLine();
+                    range = TimeRangeConverter(date, rawStart, rawEnd);
+
+                    result = _bookings.Create(roomName, range, username);
+                    Console.WriteLine($"Результат: {result}");
+                    break;
+                case "2":
+                    Console.Write("Введите дату (DD.MM.YYYY): ");
+                    rawDate = Console.ReadLine();
+                    date = DateConverter(rawDate);
+
+                    Console.Write("Введите количество людей");
+                    capacity = Convert.ToInt32(Console.ReadLine()); 
+
+                    range = TimeRangeConverter(date, rawStart, rawEnd);
+
+                    WaitlistEntry entry = _waitlist.Enqueue(roomName!, range, capacity, Equipment.None, username);
+                    Console.WriteLine($"Заявка создана: {entry.Id}.");
+                    break;
+                default: break;
+            }
+        }
     }
 
     private void CancelBooking()
@@ -137,7 +184,7 @@ public class ConsoleMenu
         Console.Write("Введите количество человек: ");
         int capacity = Convert.ToInt32(Console.ReadLine());
 
-        WaitlistEntry entry = _waitlist.Enqueue(roomName!, range, capacity, Equipment.None, username);
+        WaitlistEntry entry = _waitlist.Enqueue(roomName, range, capacity, Equipment.None, username);
         Console.WriteLine($"Заявка создана: {entry.Id}.");
     }
 
