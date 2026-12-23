@@ -101,14 +101,14 @@
 
 ## День 7 — 22.12.2026
 
-- [ ] Фича: US-05 — Booking rules — ветка `feature/booking-rules-cancel`
-- [ ] Фича: US-06 — Cancel booking — ветка `feature/booking-rules-cancel`
-- [ ] Модульный тест: US-05 — TS-06 — ветка `feature/booking-rules-cancel`
-- [ ] Модульный тест: US-06 — Booking.TryCancel — ветка `feature/booking-rules-cancel`
-- [ ] Сценарный тест: TS-07 — ветка `feature/booking-rules-cancel`
-- [ ] Фича: US-07 — Waitlist — ветка `feature/waitlist`
-- [ ] Модульный тест: US-07 — WaitlistEntry.IsSuitable — ветка `feature/waitlist`
-- [ ] Сценарный тест: TS-08 — ветка `feature/waitlist`
+- [X] Фича: US-05 — Booking rules — ветка `feature/booking-rules-cancel`
+- [X] Фича: US-06 — Cancel booking — ветка `feature/booking-rules-cancel`
+- [X] Модульный тест: US-05 — TS-06 — ветка `feature/booking-rules-cancel`
+- [X] Модульный тест: US-06 — Booking.TryCancel — ветка `feature/booking-rules-cancel`
+- [X] Сценарный тест: TS-07 — ветка `feature/booking-rules-cancel`
+- [X] Фича: US-07 — Waitlist — ветка `feature/waitlist`
+- [X] Модульный тест: US-07 — WaitlistEntry.IsSuitable — ветка `feature/waitlist`
+- [X] Сценарный тест: TS-08 — ветка `feature/waitlist`
 - [ ] Промежуточная проверка покрытия `Core` (отчёт в CI → Summary)
 
 ## День 8 — 23.12.2026
