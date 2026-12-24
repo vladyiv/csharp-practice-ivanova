@@ -138,7 +138,11 @@ public class ConsoleMenu
 
     private void CompleteBooking(string username)
     {
-        
+        Console.Write("Введите номер брони: ");
+        string id = Console.ReadLine() ?? string.Empty;
+
+        bool ok = _bookings.Complete(id, username);
+        Console.WriteLine(ok ? "Бронь завершена." : "Не удалось завершить бронь.");
     }
 
 
