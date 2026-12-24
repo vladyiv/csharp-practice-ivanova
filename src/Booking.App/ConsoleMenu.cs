@@ -74,12 +74,12 @@ public class ConsoleMenu
                     username = LogIn();
                     break;
                 default:
-                    break;
+                    return;
             }
         }
     }
 
-    // 1. Бронь комнаты (обычная)
+    // Бронь комнаты (обычная)
     private void BookRoom(string username)
     {
         if (!TryReadTimeRange(out DateOnly date, out TimeRange range))
@@ -89,45 +89,62 @@ public class ConsoleMenu
         Console.Write("Выберите комнату: ");
         string? roomName = Console.ReadLine();
 
+        Room? room = _rooms.Get(roomName);
+        if (room is null)
+        {
+            Console.WriteLine("Комната не найдена.");
+            return;
+        }
+
         BookingResult result = _bookings.Create(roomName, range, username);
         Console.WriteLine($"Результат: {result}");
 
         HandleBookingResult(result, date, username, roomName, range);
     }
 
-    // 2. Бронь с предпочтениями
-
+    // Бронь с предпочтениями
     private void BookSuitable(string username)
     {
-        if (!TryReadTimeRange(out DateOnly date, out TimeRange range))
-            return;
-
-        Console.Write("Введите количество человек: ");
-        int capacity = Logic.SafeInputIntPos();
-
-        Equipment eq = ReadEquipment();
-
-        RoomRequirements req = new RoomRequirements(capacity, eq);
-        BookingResult result = _bookings.CreateByRequirements(req, range, username);
-        Console.WriteLine($"Результат: {result}");
-
-        if (result == BookingResult.Success)
+        while (true)
         {
-            IReadOnlyList<RoomBooking> all = _bookings.AllBookings();
-            RoomBooking last = all[all.Count - 1];
-            Console.WriteLine($"Ваша бронь: {last.Id} | {last.RoomName} | {last.Range.Date}, {last.Range.Start} - {last.Range.End} | {last.User} | {last.Status}");
+            if (!TryReadTimeRange(out DateOnly date, out TimeRange range))
+                return;
+
+            Console.Write("Введите количество человек: ");
+            int capacity = Logic.SafeInputIntPos();
+
+            Equipment eq = ReadEquipment();
+            RoomRequirements req = new RoomRequirements(capacity, eq);
+
+            BookingResult result = _bookings.CreateByRequirements(req, range, username);
+
+            if (result == BookingResult.NoSuitableRoom)
+            {
+                Console.WriteLine("Нет комнаты, подходящей под ваши требования :(");
+                Console.WriteLine("1 - Изменить требования");
+                Console.WriteLine("2 - Отменить оформление");
+                Console.Write("Выбор: ");
+
+                string? choice = Console.ReadLine();
+                if (choice == "1")
+                    continue;
+
+                Console.WriteLine("Оформление отменено.");
+                return;
+            }
+
+            if (result == BookingResult.Conflict)
+            {
+                Console.WriteLine("Подходящая комната занята в это время :( Попробуйте другое время или встаньте в очередь (пункт 5).");
+                return;
+            }
+
+            HandleBookingResult(result, date, username, string.Empty, range);
             return;
         }
-
-        if (result == BookingResult.NoSuitableRoom)
-        {
-            HandleBookingResult(result, date, username, "", range);
-            return;
-        }
-
     }
 
-    // 3. Отмена
+    // Отмена
     private void CancelBooking(string username)
     {
         Console.Write("Введите номер брони: ");
@@ -136,6 +153,7 @@ public class ConsoleMenu
         else Console.WriteLine("Бронь не найдена или уже отменена.");
     }
 
+    // Завершить бронь
     private void CompleteBooking(string username)
     {
         Console.Write("Введите номер брони: ");
@@ -145,8 +163,7 @@ public class ConsoleMenu
         Console.WriteLine(ok ? "Бронь завершена." : "Не удалось завершить бронь.");
     }
 
-
-    // 4. Встать в очередь
+    // Встать в очередь
     private void EnqueueWaitlist(string username)
     {
         if (!TryReadTimeRange(out DateOnly date, out TimeRange range))
@@ -164,7 +181,7 @@ public class ConsoleMenu
         Console.WriteLine($"{entry.Id} | {entry.RoomName} | {entry.Range.Date}, {entry.Range.Start} - {entry.Range.End} | {entry.RequiredCapacity} чел. | Оборудование: {entry.RequiredEquipment} |  {entry.User}");
     }
 
-    // 5.Показать брони
+    // Показать брони
     private void ShowBookings()
     {
         IReadOnlyList<RoomBooking> bookings = _bookings.AllBookings();
@@ -180,7 +197,7 @@ public class ConsoleMenu
         }
     }
 
-    // 6. Показать комнаты
+    // Показать комнаты
     private void ShowRoom(Room room) => Console.WriteLine($"{room.Name} | {room.Capacity} чел. | Оборудование: {room.Equipment}");
 
     private void ShowRooms()
@@ -189,7 +206,7 @@ public class ConsoleMenu
         foreach (Room r in rooms) ShowRoom(r);
     }
 
-    //7. Показать очередь
+    // Показать очередь
     private void ShowWaitlist()
     {
         IReadOnlyList<WaitlistEntry> waitlist = _waitlist.All();
@@ -224,6 +241,12 @@ public class ConsoleMenu
             return;
         }
 
+        if (from > to)
+        {
+            Console.WriteLine("Начало периода позже окончания.");
+            return;
+        }
+
         UtilizationReport report = _reports.GetUtilization(roomName, from, to);
         Console.WriteLine($"Занятые часы: {report.OccupiedHours} ч.");
         Console.WriteLine($"Доступные часы: {report.AvailableHours} ч.");
@@ -239,6 +262,7 @@ public class ConsoleMenu
         return username;
     }
 
+
     // Вспомогательные
 
     private bool TryReadTimeRange(out DateOnly date, out TimeRange range)
@@ -249,7 +273,7 @@ public class ConsoleMenu
         Console.Write("Введите дату (DD.MM.YYYY): ");
         if (!TryParseDate(Console.ReadLine(), out date))
         {
-            Console.WriteLine("Неверный формат даты.");
+            Console.WriteLine("Неверный формат!");
             return false;
         }
 
@@ -329,7 +353,7 @@ public class ConsoleMenu
         return true;
     }
 
-    private bool TryTransferBooking(DateOnly date, string username, ref string roomName, TimeRange oldRange)
+    private bool TryTransferBooking(DateOnly date, string username, string roomName)
     {
         Console.Write("Введите начало брони (HH:MM): ");
         string? rawStart = Console.ReadLine();
@@ -396,23 +420,6 @@ public class ConsoleMenu
 
             case BookingResult.NoSuitableRoom:
                 Console.WriteLine("Нет комнаты, подходящей под ваши требования :(");
-                Console.WriteLine("1 - Изменить требования");
-                Console.WriteLine("2 - Отменить оформление");
-                Console.Write("Выбор: ");
-
-                string? choice = Console.ReadLine();
-                switch (choice)
-                {
-                    case "1":
-                        BookSuitable(username);
-                        break;
-                    case "2":
-                        Console.WriteLine("Оформление отменено.");
-                        break;
-                    default:
-                        Console.WriteLine("Неверный выбор.");
-                        break;
-                }
                 return;
 
             case BookingResult.Conflict:
@@ -440,7 +447,7 @@ public class ConsoleMenu
             switch (choice)
             {
                 case "1":
-                    if (TryTransferBooking(date, username, ref roomName, range))
+                    if (TryTransferBooking(date, username, roomName))
                         return;
                     break;
 
