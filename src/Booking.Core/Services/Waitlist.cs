@@ -20,7 +20,7 @@ public class Waitlist : IWaitlist
     {
         foreach (WaitlistEntry entry in _entries)
         {
-            if (entry.RoomName == room.Name && entry.Range.Date == range.Date && entry.Range.Overlaps(range) && entry.IsSuitable(room))
+            if (entry.RoomName == room.Name && entry.Range.Date == range.Date && entry.Range == range && entry.IsSuitable(room))
             {
                 _entries.Remove(entry);
                 return entry;
