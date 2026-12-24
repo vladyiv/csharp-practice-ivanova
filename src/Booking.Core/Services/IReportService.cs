@@ -2,4 +2,7 @@
 
 namespace Booking.Core.Services;
 
-public interface IReportService { }
+public interface IReportService
+{
+    UtilizationReport GetUtilization(string roomName, DateOnly from, DateOnly to);
+}
