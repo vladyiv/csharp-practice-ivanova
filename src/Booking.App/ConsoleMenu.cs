@@ -43,7 +43,7 @@ public class ConsoleMenu
                     BookRoom(username);
                     break;
                 case "2":
-                    CancelBooking();
+                    CancelBooking(username);
                     break;
                 case "3":
                     EnqueueWaitlist(username);
@@ -154,11 +154,11 @@ public class ConsoleMenu
         }
     }
 
-    private void CancelBooking()
+    private void CancelBooking(string username)
     {
         Console.Write("Введите номер брони: ");
         string id = Console.ReadLine()!;
-        bool ok = _bookings.Cancel(id!);
+        bool ok = _bookings.Cancel(id, username);
         Console.WriteLine(ok ? "Бронь отменена." : "Бронь не найдена или уже отменена.");
     }
 
