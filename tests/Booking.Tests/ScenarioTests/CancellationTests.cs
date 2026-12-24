@@ -33,7 +33,7 @@ public class CancellationTests
 
         Assert.True(result);
         Assert.Equal(BookingStatus.Cancelled, booking.Status);
-        BookingResult rebook = service.Create("R-1", range, "user-2");
+        BookingResult rebook = service.Create("R-1", new TimeRange(Date, new TimeOnly(10, 30), new TimeOnly(11, 30)), "user-2");
         Assert.Equal(BookingResult.Success, rebook);
     }
 
