@@ -52,7 +52,7 @@ public class WaitlistTests
         waitlist.Enqueue("R-1", range, 4, Equipment.None, "user-2");
         waitlist.Enqueue("R-1", range, 4, Equipment.None, "user-3");
 
-        service.Cancel(firstBooking.Id);
+        service.Cancel(firstBooking.Id, firstBooking.User);
 
         Assert.Equal(2, service.AllBookings().Count);
         RoomBooking reassigned = service.AllBookings()[1];
@@ -72,7 +72,7 @@ public class WaitlistTests
         waitlist.Enqueue("R-1", range, 10, Equipment.None, "user-big");
         waitlist.Enqueue("R-1", range, 4, Equipment.None, "user-small");
 
-        service.Cancel(firstBooking.Id);
+        service.Cancel(firstBooking.Id, firstBooking.User);
 
         Assert.Equal(2, service.AllBookings().Count);
         RoomBooking reassigned = service.AllBookings()[1];
