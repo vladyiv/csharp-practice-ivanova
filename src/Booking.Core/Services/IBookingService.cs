@@ -7,6 +7,6 @@ public interface IBookingService
 {
     BookingResult Create(string roomName, TimeRange range, string user);
     BookingResult CreateByRequirements(RoomRequirements requirements, TimeRange range, string user);
-    bool Cancel(string bookingId);
+    bool Cancel(string bookingId, string username);
     IReadOnlyList<RoomBooking> AllBookings();
 }

@@ -29,7 +29,7 @@ public class BookingService : IBookingService
 
         if (!BookingRules.WithinMaxDuration(range)) return BookingResult.ExceedsMaxDuration;
 
-        Room room = _rooms.Get(roomName)!;
+        Room? room = _rooms.Get(roomName);
         if (room is null) return BookingResult.NoSuitableRoom;
 
         bool hasConflict = _bookings.Any(b => b.RoomName == roomName && b.Status == BookingStatus.Active && b.Range.Overlaps(range));
@@ -50,7 +50,7 @@ public class BookingService : IBookingService
         return Create(room.Name, range, user);
     }
 
-    public bool Cancel(string bookingId)
+    public bool Cancel(string bookingId, string username)
     {
         RoomBooking? booking = null;
         foreach (RoomBooking b in _bookings)
@@ -63,11 +63,23 @@ public class BookingService : IBookingService
         }
 
         if (booking is null)
+        {
+            Console.WriteLine("Бронь не найдена.");
             return false;
+        }
+        if (booking.User != username)
+        {
+            Console.WriteLine("Нельзя отменить бронь другого пользователя!");
+            return false;
+        }
 
         bool cancelled = booking.TryCancel();
         if (!cancelled)
+        {
+            Console.WriteLine("Бронь уже отменена.");
             return false;
+        }
+            
 
         Room? room = _rooms.Get(booking.RoomName);
         if (room is not null)
@@ -75,10 +87,11 @@ public class BookingService : IBookingService
             WaitlistEntry? entry = _waitlist.TryAssignSlot(room, booking.Range);
             if (entry is not null)
             {
-                RoomBooking newBooking = new RoomBooking($"B-{_nextBookingId++}", booking.RoomName, booking.Range, entry.User);
+                RoomBooking newBooking = new RoomBooking($"B-{_nextBookingId++}", booking.RoomName, entry.Range, entry.User);
                 _bookings.Add(newBooking);
             }
         }
+        Console.WriteLine("Бронь отменена.");
         return true;
     }
 

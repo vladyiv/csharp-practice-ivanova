@@ -1,6 +1,7 @@
 ﻿using Booking.Core.Domain;
 using Booking.Core.Services;
 using Booking.Core.Storage;
+using Microsoft.Extensions.Time.Testing;
 
 namespace Booking.App
 {
@@ -8,7 +9,19 @@ namespace Booking.App
     {
         public static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            InMemoryRoomRepository repo = new InMemoryRoomRepository();
+            repo.Add(new Room("R-1", 4, Equipment.None));
+            repo.Add(new Room("R-2", 6, Equipment.Projector));
+            repo.Add(new Room("R-3", 10, Equipment.VideoConference | Equipment.Board));
+
+            Waitlist waitlist = new Waitlist();
+            IRoomSelector selector = new RoomSelector(repo);
+            TimeProvider clock = TimeProvider.System;
+
+            BookingService service = new BookingService(repo, waitlist, selector, clock);
+
+            ConsoleMenu menu = new ConsoleMenu(service, waitlist, repo);
+            menu.Run();
         }
     }
 }
