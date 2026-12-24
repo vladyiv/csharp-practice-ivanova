@@ -93,7 +93,7 @@ jobs:
       - name: Test
         if: steps.solution.outputs.file != ''
         run: >-
-          dotnet test "${{ steps.solution.outputs.file }}" --no-build --configuration Release
+          dotnet test "${{ steps.solution.outputs.file }}" --configuration Release
           --collect:"XPlat Code Coverage" --results-directory TestResults
 
       # 6. Построить отчёт о покрытии (ReportGenerator из файла dotnet-tools.json)
