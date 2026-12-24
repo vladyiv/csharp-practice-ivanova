@@ -101,7 +101,7 @@ jobs:
       - name: Coverage report
         if: steps.solution.outputs.file != ''
         run: |
-          if ! ls **/coverage.cobertura.xml >/dev/null 2>&1; then
+          if ! find **/coverage.cobertura.xml >/dev/null 2>&1; then
             echo "::warning title=Покрытие::Данные о покрытии не найдены. Проверьте, что в тестовом проекте есть пакет coverlet.collector."
             exit 0
           fi
