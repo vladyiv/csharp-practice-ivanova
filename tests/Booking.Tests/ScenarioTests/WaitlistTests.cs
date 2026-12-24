@@ -18,8 +18,9 @@ public class WaitlistTests
         InMemoryRoomRepository repo = new InMemoryRoomRepository();
         repo.Add(new Room("R-1", 6, Equipment.None));
         Waitlist waitlist = new Waitlist();
+        RoomSelector roomSelector = new RoomSelector(repo);
         FakeTimeProvider clock = new FakeTimeProvider(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
-        BookingService service = new BookingService(repo, waitlist, clock);
+        BookingService service = new BookingService(repo, waitlist, roomSelector, clock);
         return (service, waitlist);
     }      
 
@@ -51,7 +52,7 @@ public class WaitlistTests
         waitlist.Enqueue("R-1", range, 4, Equipment.None, "user-2");
         waitlist.Enqueue("R-1", range, 4, Equipment.None, "user-3");
 
-        service.Cancel(firstBooking.Id);
+        service.Cancel(firstBooking.Id, firstBooking.User);
 
         Assert.Equal(2, service.AllBookings().Count);
         RoomBooking reassigned = service.AllBookings()[1];
@@ -71,7 +72,7 @@ public class WaitlistTests
         waitlist.Enqueue("R-1", range, 10, Equipment.None, "user-big");
         waitlist.Enqueue("R-1", range, 4, Equipment.None, "user-small");
 
-        service.Cancel(firstBooking.Id);
+        service.Cancel(firstBooking.Id, firstBooking.User);
 
         Assert.Equal(2, service.AllBookings().Count);
         RoomBooking reassigned = service.AllBookings()[1];

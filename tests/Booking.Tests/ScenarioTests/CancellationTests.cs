@@ -15,8 +15,9 @@ public class CancellationTests
         InMemoryRoomRepository repo = new InMemoryRoomRepository();
         repo.Add(new Room("R-1", 4, Equipment.None));
         Waitlist waitlist = new Waitlist();
+        RoomSelector roomSelector = new RoomSelector(repo);
         FakeTimeProvider clock = new FakeTimeProvider(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
-        return new BookingService(repo, waitlist, clock);
+        return new BookingService(repo, waitlist, roomSelector, clock);
     }
 
     [Fact]
@@ -28,11 +29,11 @@ public class CancellationTests
         service.Create("R-1", range, "user-1");
         RoomBooking booking = service.AllBookings()[0];
 
-        bool result = service.Cancel(booking.Id);
+        bool result = service.Cancel(booking.Id, "user-1");
 
         Assert.True(result);
         Assert.Equal(BookingStatus.Cancelled, booking.Status);
-        BookingResult rebook = service.Create("R-1", range, "user-2");
+        BookingResult rebook = service.Create("R-1", new TimeRange(Date, new TimeOnly(10, 30), new TimeOnly(11, 30)), "user-2");
         Assert.Equal(BookingResult.Success, rebook);
     }
 
@@ -44,9 +45,9 @@ public class CancellationTests
         BookingService service = CreateService();
         service.Create("R-1", range, "user-1");
         RoomBooking booking = service.AllBookings()[0];
-        service.Cancel(booking.Id);
+        service.Cancel(booking.Id, "user-1");
 
-        bool second = service.Cancel(booking.Id);
+        bool second = service.Cancel(booking.Id, "user-1");
 
         Assert.False(second);
         Assert.Equal(BookingStatus.Cancelled, booking.Status);
@@ -58,7 +59,7 @@ public class CancellationTests
     public void Cancel_NonExistent_ReturnsFalse()
     {
         BookingService service = CreateService();
-        bool result = service.Cancel("B-999");
+        bool result = service.Cancel("B-999", "user-1");
         Assert.False(result);
     }
 }
