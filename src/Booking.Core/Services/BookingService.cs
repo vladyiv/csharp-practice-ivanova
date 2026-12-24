@@ -85,5 +85,26 @@ public class BookingService : IBookingService
         return true;
     }
 
+    public bool Complete(string bookingId, string username)
+    {
+        RoomBooking? booking = null;
+        foreach (RoomBooking b in _bookings)
+        {
+            if (b.Id == bookingId)
+            {
+                booking = b;
+                break;
+            }
+        }
+
+        if (booking is null)
+            return false;
+
+        if (booking.User != username)
+            return false;
+
+        return booking.TryComplete();
+    }
+
     public IReadOnlyList<RoomBooking> AllBookings() => _bookings;
 }

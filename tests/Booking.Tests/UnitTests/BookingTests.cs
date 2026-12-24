@@ -46,4 +46,31 @@ public class BookingTests
         Assert.False(result);
         Assert.Equal(BookingStatus.Cancelled, booking.Status);
     }
+
+    [Fact]
+    [Trait("UserStory", "US-04")]
+    [Trait("TestStory", "TS-04 Successful booking")]
+    public void TryComplete_Active_ReturnsTrueAndCompleted()
+    {
+        RoomBooking booking = new RoomBooking("B-1", "R-1", range, "user-1");
+
+        bool result = booking.TryComplete();
+
+        Assert.True(result);
+        Assert.Equal(BookingStatus.Completed, booking.Status);
+    }
+
+    [Fact]
+    [Trait("UserStory", "US-06")]
+    [Trait("TestStory", "TS-07 Cancel with various statuses")]
+    public void TryComplete_Cancelled_ReturnsFalse()
+    {
+        RoomBooking booking = new RoomBooking("B-1", "R-1", range, "user-1");
+        booking.TryCancel();
+
+        bool result = booking.TryComplete();
+
+        Assert.False(result);
+        Assert.Equal(BookingStatus.Cancelled, booking.Status);
+    }
 }
