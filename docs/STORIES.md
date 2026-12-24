@@ -151,7 +151,7 @@
 | **Приоритет** | Must |
 | **Оценка** | M |
 | **Ответственный** | @vladyiv |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -187,7 +187,7 @@
 | **Приоритет** | Should |
 | **Оценка** | S |
 | **Ответственный** | @vladyiv |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 *В отчёте указываются:
 - Занятые часы - общее время всех броней за период
@@ -210,7 +210,7 @@
 | **Приоритет** | Could |
 | **Оценка** | S |
 | **Ответственный** | @vladyiv |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -316,7 +316,7 @@ ___
 | **Ожидаемый результат** | Шаги 1–2 — `OutsideWorkingHours`; шаг 3 — успех; шаг 4 — успех; шаг 5 — `ExceedsMaxDuration` |
 | **Тестовые данные** | (`TimeRange (2026-12-15, 8:00–9:00)`, `OutsideWorkingHours`), (`(TimeRange(2026-12-15, 18:00–19:00)`, `OutsideWorkingHours`), (`TimeRange(2026-12-15, 9:00–10:00)`, ok) (4 ч, ok), (5 ч, `ExceedsMaxDuration`) |
 | **Автотест** | `BookingRulesScenarios.TS06_WorkingHoursAndDuration` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-07. Cancel with various statuses
 
@@ -329,7 +329,7 @@ ___
 | **Ожидаемый результат** | Шаг 1 — статус Cancelled, слот свободен; шаги 2–3 — fail |
 | **Тестовые данные** | Бронь B-1, id 0 |
 | **Автотест** | `CancellationScenarios.TS07_Cancel_ActiveTwiceNonExistent` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-08. Waitlist
 
@@ -342,7 +342,7 @@ ___
 | **Ожидаемый результат** | Заявка Waiting создана; после отмены слот уходит первой подходящей |
 | **Тестовые данные** | Заявка в очереди с номером E-1 и требованием «10 чел.», заявка в очереди с номером E-2 и требованием «4 чел.», комната R-1 со вместительностью 6 чел. |
 | **Автотест** | `WaitlistScenarios.TS08_EnqueueAndHandoff` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-09. Skip unsuitable assigns
 
@@ -355,7 +355,7 @@ ___
 | **Ожидаемый результат** | E-1 пропущена, слот получила E-2 |
 | **Тестовые данные** | E-1 (10 чел.), E-2 (4 чел.), комната R-1. |
 | **Автотест** | `WaitlistScenarios.TS09_SkipsUnsuitable_AssignsNext` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-10. Room selection
 
@@ -368,7 +368,7 @@ ___
 | **Ожидаемый результат** | Шаг 1 — выбрана R-2; шаг 2 — подходит R-1; шаг 3 — «нет подходящей» |
 | **Тестовые данные** | ` (6 чел. + проектор — R-2), (4 — R-1), (20 — нет подходящий комнат) |
 | **Автотест** | `RoomSelectionScenarios.TS10_SelectByRequirements` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-11. Workdays recurrence
 
@@ -420,7 +420,7 @@ ___
 | **Ожидаемый результат** | Шаг 1 — занятые часы = 2, свободные часы = 16 (18 - 2) всего доступных часов = 18, отменённая бронь не учитывается; шаг 2 — занятые часы = 0, свободные часы = 18 (18 - 0), всего доступных часов = 18 |
 | **Тестовые данные** | Комната R-1, период 2026-12-15 — 2026-12-16, рабочие часы 9:00 – 18:00 |
 | **Автотест** | `ReportScenarios.TS14_Report_CountsOnlyActive` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-15. No booking in past
 
@@ -433,7 +433,7 @@ ___
 | **Ожидаемый результат** | Шаг 1 — Ошибка (`In Past`); шаг 2 — бронь создана |
 | **Тестовые данные** | `FakeTimeProvider(2026-12-16)`, даты 2026-12-15 и 2026-12-17 |
 | **Автотест** | `PastScenarios.TS15_Create_InPast_IsRejected` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-16. Weekend shift
 
@@ -458,11 +458,11 @@ ___
 | US-02 | Must | TS-02, TS-05 | `OverlapScenarios.TS02_Overlaps_ReturnsExpected`, `BookingScenarios.TS05_Create_OnConflict_IsRejected` | ✅ |
 | US-03 | Must | TS-03 | `RoomScenarios.TS03_Create_ValidatesProperties` | ✅ |
 | US-04 | Must | TS-04, TS-05 | `BookingScenarios.TS04_Create_OnFreeSlot_Succeeds`, `BookingScenarios.TS05_Create_OnConflict_IsRejected` | ✅ |
-| US-05 | Must | TS-06 | `BookingRulesScenarios.TS06_WorkingHoursAndDuration` | ⬜ |
-| US-06 | Must | TS-07 | `CancellationScenarios.TS07_Cancel_ActiveTwiceNonExistent` | ⬜ |
-| US-07 | Must | TS-08, TS-09 | `WaitlistScenarios.TS08_EnqueueAndHandoff`, `WaitlistScenarios.TS09_SkipsUnsuitable_AssignsNext` | ⬜ |
-| US-08 | Must | TS-10 | `RoomSelectionScenarios.TS10_SelectByRequirements` | ⬜ |
+| US-05 | Must | TS-06 | `BookingRulesScenarios.TS06_WorkingHoursAndDuration` | ✅ |
+| US-06 | Must | TS-07 | `CancellationScenarios.TS07_Cancel_ActiveTwiceNonExistent` | ✅ |
+| US-07 | Must | TS-08, TS-09 | `WaitlistScenarios.TS08_EnqueueAndHandoff`, `WaitlistScenarios.TS09_SkipsUnsuitable_AssignsNext` | ✅ |
+| US-08 | Must | TS-10 | `RoomSelectionScenarios.TS10_SelectByRequirements` | ✅ |
 | US-09 | Should | TS-11, TS-12, TS-13 | `RecurrenceScenarios.TS11_Weekdays_ReturnsOccurrences`, `RecurrenceScenarios.TS12_Expand`, `RecurrenceScenarios.TS13_Exclude_RemovesOneOccurrence` | ⬜ |
-| US-10 | Should | TS-14 | `ReportScenarios.TS14_Report_CountsOnlyActive` | ⬜ |
-| US-11 | Could | TS-15 | `PastScenarios.TS15_Create_InPast_IsRejected` | ⬜ |
+| US-10 | Should | TS-14 | `ReportScenarios.TS14_Report_CountsOnlyActive` | ✅ |
+| US-11 | Could | TS-15 | `PastScenarios.TS15_Create_InPast_IsRejected` | ✅ |
 | US-12 | Could | TS-16 | `WeekendScenarios.TS16_Shift_MovesToNextWorkingDay` | ⬜ |
