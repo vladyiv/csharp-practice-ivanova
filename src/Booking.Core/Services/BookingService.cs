@@ -24,7 +24,7 @@ public class BookingService : IBookingService
     public BookingResult Create(string roomName, TimeRange range, string user)
     {
         if (!BookingRules.NotInPast(range, _clock.GetUtcNow())) return BookingResult.InPast;
-
+        
         if (!BookingRules.WithinWorkingHours(range)) return BookingResult.OutsideWorkingHours;
 
         if (!BookingRules.WithinMaxDuration(range)) return BookingResult.ExceedsMaxDuration;
@@ -38,6 +38,7 @@ public class BookingService : IBookingService
 
         RoomBooking booking = new RoomBooking($"B-{_nextBookingId++}", roomName, range, user);
         _bookings.Add(booking);
+
         return BookingResult.Success;
     }
 
@@ -62,23 +63,13 @@ public class BookingService : IBookingService
             }
         }
 
-        if (booking is null)
-        {
-            Console.WriteLine("Бронь не найдена.");
-            return false;
-        }
-        if (booking.User != username)
-        {
-            Console.WriteLine("Нельзя отменить бронь другого пользователя!");
-            return false;
-        }
+        if (booking is null) return false;
+        
+        if (booking.User != username) return false;
+        
 
         bool cancelled = booking.TryCancel();
-        if (!cancelled)
-        {
-            Console.WriteLine("Бронь уже отменена.");
-            return false;
-        }
+        if (!cancelled) return false;
             
 
         Room? room = _rooms.Get(booking.RoomName);
@@ -91,7 +82,6 @@ public class BookingService : IBookingService
                 _bookings.Add(newBooking);
             }
         }
-        Console.WriteLine("Бронь отменена.");
         return true;
     }
 
