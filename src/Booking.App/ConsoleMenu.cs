@@ -66,39 +66,43 @@ public class ConsoleMenu
         }
     }
 
-    private DateOnly DateConverter(string rawDate)
-    {
-        string[] dateParts = rawDate.Split(".");
-        return new DateOnly(Convert.ToInt32(dateParts[2]), Convert.ToInt32(dateParts[1]), Convert.ToInt32(dateParts[0]));
-    }
-
-    private TimeRange TimeRangeConverter(DateOnly date, string rawStart, string rawEnd)
-    {
-        string[] startParts = rawStart.Split(":");
-        string[] endParts = rawEnd.Split(":");
-        return new TimeRange(date, new TimeOnly(Convert.ToInt32(startParts[0]), Convert.ToInt32(startParts[1])), new TimeOnly(Convert.ToInt32(endParts[0]), Convert.ToInt32(endParts[1])));
-    }
-
     private void BookRoom(string username)
     {
         Console.Write("Введите дату (DD.MM.YYYY): ");
-        string rawDate = Console.ReadLine();
-        DateOnly date = DateConverter(rawDate);
+        string rawDate = Console.ReadLine() ;
 
-        Console.WriteLine("Доступные комнаты:");
-        IReadOnlyList<Room> rooms = _rooms.All();
-        foreach (Room r in rooms)
+        if (!TryParseDate(rawDate, out DateOnly date))
         {
-            Console.WriteLine($"{r.Name} | {r.Capacity} чел. | Оборудование: {r.Equipment}");
+            Console.WriteLine("Неверный формат даты. Используйте DD.MM.YYYY.");
+            return;
         }
+
+        ShowRooms();
         Console.Write("Выберите комнату: ");
-        string roomName = Console.ReadLine();
+        string roomName = Console.ReadLine() ;
 
         Console.Write("Введите начало брони (HH:MM): ");
-        string rawStart = Console.ReadLine();
+        string rawStart = Console.ReadLine() ;
+
         Console.Write("Введите окончание брони (HH:MM): ");
-        string rawEnd = Console.ReadLine();
-        TimeRange range = TimeRangeConverter(date, rawStart, rawEnd);
+        string rawEnd = Console.ReadLine() ;
+
+        if (!TryParseTime(rawStart, out TimeOnly start) || !TryParseTime(rawEnd, out TimeOnly end))
+        {
+            Console.WriteLine("Неверный формат времени. Используйте HH:MM.");
+            return;
+        }
+
+        TimeRange range;
+        try
+        {
+            range = new TimeRange(date, start, end);
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex.Message);
+            return;
+        }
 
         Console.Write("Введите количество человек: ");
         int capacity = Convert.ToInt32(Console.ReadLine());
@@ -120,36 +124,37 @@ public class ConsoleMenu
 
         if (result == BookingResult.Conflict)
         {
-            Console.WriteLine("Ваша бронь пересеклась с другой имеющейся бронью.");
-            Console.WriteLine("1 - Перенести бронь");
-            Console.WriteLine("2 - Встать в очередь");
-            Console.WriteLine("3 - Отменить оформление брони");
-            switch (Console.ReadLine())
+            while (true)
             {
-                case "1":
-                    Console.Write("Введите начало брони (HH:MM): ");
-                    rawStart = Console.ReadLine();
-                    Console.Write("Введите окончание брони (HH:MM): ");
-                    rawEnd = Console.ReadLine();
-                    range = TimeRangeConverter(date, rawStart, rawEnd);
+                Console.WriteLine();
+                Console.WriteLine("Ваша бронь пересеклась с другой имеющейся бронью.");
+                Console.WriteLine("1 - Перенести бронь");
+                Console.WriteLine("2 - Встать в очередь");
+                Console.WriteLine("3 - Отменить оформление брони");
+                Console.Write("Выбор: ");
 
-                    result = _bookings.Create(roomName, range, username);
-                    Console.WriteLine($"Результат: {result}");
-                    break;
-                case "2":
-                    Console.Write("Введите дату (DD.MM.YYYY): ");
-                    rawDate = Console.ReadLine();
-                    date = DateConverter(rawDate);
+                string? choice = Console.ReadLine();
+                switch (choice)
+                {
+                    case "1":
+                        if (TryTransferBooking(date, username, ref roomName, range))
+                            return;
+                        break;
 
-                    Console.Write("Введите количество людей");
-                    capacity = Convert.ToInt32(Console.ReadLine()); 
+                    case "2":
+                        WaitlistEntry entry = _waitlist.Enqueue(roomName, range, capacity, Equipment.None, username);
+                        Console.WriteLine("Ваша заявка:");
+                        Console.WriteLine($"{entry.Id} | {entry.RoomName} | {entry.Range.Date}, {entry.Range.Start} - {entry.Range.End} | {entry.RequiredCapacity} чел. | Оборудование: {entry.RequiredEquipment} |  {entry.User}");
+                        break;
 
-                    range = TimeRangeConverter(date, rawStart, rawEnd);
+                    case "3":
+                        Console.WriteLine("Оформление брони отменено.");
+                        return;
 
-                    WaitlistEntry entry = _waitlist.Enqueue(roomName!, range, capacity, Equipment.None, username);
-                    Console.WriteLine($"Заявка создана: {entry.Id}.");
-                    break;
-                default: break;
+                    default:
+                        Console.WriteLine("Неверный выбор. Попробуйте снова.");
+                        break;
+                }
             }
         }
     }
@@ -158,37 +163,51 @@ public class ConsoleMenu
     {
         Console.Write("Введите номер брони: ");
         string id = Console.ReadLine()!;
-        bool ok = _bookings.Cancel(id, username);
-        Console.WriteLine(ok ? "Бронь отменена." : "Бронь не найдена или уже отменена.");
+        _bookings.Cancel(id, username);
     }
 
     private void EnqueueWaitlist(string username)
     {
         Console.Write("Введите дату (DD.MM.YYYY): ");
-        string rawDate = Console.ReadLine();
-        DateOnly date = DateConverter(rawDate);
+        string rawDate = Console.ReadLine() ;
 
-        Console.WriteLine("Доступные комнаты:");
-        IReadOnlyList<Room> rooms = _rooms.All();
-        foreach (Room r in rooms)
+        if (!TryParseDate(rawDate, out DateOnly date))
         {
-            Console.WriteLine($"{r.Name} | {r.Capacity} чел. | Оборудование: {r.Equipment}");
+            Console.WriteLine("Неверный формат даты.");
+            return;
         }
+
+        ShowRooms();
         Console.Write("Выберите комнату: ");
-        string roomName = Console.ReadLine();
+        string roomName = Console.ReadLine() ;
 
         Console.Write("Введите начало брони (HH:MM): ");
-        string rawStart = Console.ReadLine();
+        string rawStart = Console.ReadLine() ;
         Console.Write("Введите окончание брони (HH:MM): ");
-        string rawEnd = Console.ReadLine();
+        string rawEnd = Console.ReadLine() ;
 
-        TimeRange range = TimeRangeConverter(date, rawStart, rawEnd);
+        if (!TryParseTime(rawStart, out TimeOnly start) || !TryParseTime(rawEnd, out TimeOnly end))
+        {
+            Console.WriteLine("Неверный формат времени.");
+            return;
+        }
+        TimeRange range;
+        try
+        {
+            range = new TimeRange(date, start, end);
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex.Message);
+            return;
+        }
 
         Console.Write("Введите количество человек: ");
-        int capacity = Convert.ToInt32(Console.ReadLine());
+        int capacity = Logic.SafeInputIntPos();
 
         WaitlistEntry entry = _waitlist.Enqueue(roomName, range, capacity, Equipment.None, username);
-        Console.WriteLine($"Заявка создана: {entry.Id}.");
+        Console.WriteLine("Ваша заявка:");
+        Console.WriteLine($"{entry.Id} | {entry.RoomName} | {entry.Range.Date}, {entry.Range.Start} - {entry.Range.End} | {entry.RequiredCapacity} чел. | Оборудование: {entry.RequiredEquipment} |  {entry.User}");
     }
 
     private void ShowBookings()
@@ -205,14 +224,12 @@ public class ConsoleMenu
             Console.WriteLine($"{b.Id} | {b.RoomName} | {b.Range.Date}, {b.Range.Start} - {b.Range.End} | {b.User} | {b.Status}");
         }
     }
+    private void ShowRoom(Room room) => Console.WriteLine($"{room.Name} | {room.Capacity} чел. | Оборудование: {room.Equipment}");
 
     private void ShowRooms()
     {
         IReadOnlyList<Room> rooms = _rooms.All();
-        foreach (Room r in rooms)
-        {
-            Console.WriteLine($"{r.Name} | {r.Capacity} чел. | Оборудование: {r.Equipment}");
-        }
+        foreach (Room r in rooms) ShowRoom(r);
     }
 
     private void ShowWaitlist()
@@ -230,5 +247,89 @@ public class ConsoleMenu
         string username = Console.ReadLine();
         Console.WriteLine($"Добро пожаловать, {username}!");
         return username;
+    }
+
+    public static bool TryParseDate(string? raw, out DateOnly date)
+    {
+        date = default;
+        if (string.IsNullOrWhiteSpace(raw))
+            return false;
+
+        return DateOnly.TryParseExact(raw.Trim(), "dd.MM.yyyy", out date);
+    }
+
+    public static bool TryParseTime(string? raw, out TimeOnly time)
+    {
+        time = default;
+        if (string.IsNullOrWhiteSpace(raw))
+            return false;
+
+        string[] parts = raw.Trim().Split(':');
+        if (parts.Length != 2)
+            return false;
+
+        if (!int.TryParse(parts[0], out int hours) || !int.TryParse(parts[1], out int minutes))
+            return false;
+
+        if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59)
+            return false;
+
+        time = new TimeOnly(hours, minutes);
+        return true;
+    }
+
+    public static bool TryParseTimeRange(DateOnly date, string? rawStart, string? rawEnd, out TimeRange range)
+    {
+        range = default;
+
+        if (!TryParseTime(rawStart, out TimeOnly start) || !TryParseTime(rawEnd, out TimeOnly end))
+            return false;
+
+        if (start >= end)
+            return false;
+
+        range = new TimeRange(date, start, end);
+        return true;
+    }
+
+    private bool TryTransferBooking(DateOnly date, string username, ref string roomName, TimeRange oldRange)
+    {
+        Console.Write("Введите начало брони (HH:MM): ");
+        string? rawStart = Console.ReadLine() ;
+        Console.Write("Введите окончание брони (HH:MM): ");
+        string? rawEnd = Console.ReadLine() ;
+
+        if (!TryParseTime(rawStart, out TimeOnly start) || !TryParseTime(rawEnd, out TimeOnly end))
+        {
+            Console.WriteLine("Неверный формат времени. Используйте HH:MM.");
+            return false;
+        }
+
+        TimeRange range;
+        try
+        {
+            range = new TimeRange(date, start, end);
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex.Message);
+            return false;
+        }
+
+        BookingResult result = _bookings.Create(roomName, range, username);
+        Console.WriteLine($"Результат: {result}");
+
+        if (result == BookingResult.Success)
+        {
+            IReadOnlyList<RoomBooking> all = _bookings.AllBookings();
+            RoomBooking last = all[all.Count - 1];
+            Console.WriteLine($"Номер вашей брони: {last.Id}");
+            return true;
+        }
+
+        if (result == BookingResult.Conflict)
+            Console.WriteLine("Это время тоже занято. Попробуйте другое.");
+
+        return false;
     }
 }
