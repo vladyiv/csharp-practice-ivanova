@@ -35,7 +35,7 @@
 | Занятие 3 | Истории и архитектура | день 4–5 | 17.12.2026 – 18.12.2026 | ✅ |
 | **КТ4** | `STORIES.md` и `ARCHITECTURE.md` влиты | конец дня 5 | 18.12.2026 | ✅ |
 | **КТ5** | Скелет решения влит, CI зелёный | конец дня 6 | 21.12.2026 | ✅ |
-| Занятие 4 | Ревью кода, истории веток и тестов; досрочная защита по желанию | один из дней 6–9 | 21.12.2026 – 24.12.2026 | ⬜ |
+| Занятие 4 | Ревью кода, истории веток и тестов; досрочная защита по желанию | один из дней 6–9 | 21.12.2026 – 24.12.2026 | ✅ |
 | 🧊 **Code freeze** | Все фичи в `main`, покрытие `Core` не ниже цели; дальше только `fix/...` и `docs/...` | конец дня 9 |  24.12.2026 | ⬜ |
 | Занятие 5 | README, самопроверка, **презентация 10 + 5 мин** | день 10 |  25.12.2026 | ⬜ |
 
@@ -113,10 +113,10 @@
 
 ## День 8 — 23.12.2026
 
-- [ ] Фича: US-08 — Room selection — ветка `feature/room-selection`
-- [ ] Модульный тест: US-08 — RoomSelector.Select — ветка `feature/room-selection`
-- [ ] Сценарный тест: TS-09 — ветка `feature/room-selection`
-- [ ] Сценарный тест: TS-10 — ветка `feature/room-selection`
+- [X] Фича: US-08 — Room selection — ветка `feature/room-selection`
+- [X] Модульный тест: US-08 — RoomSelector.Select — ветка `feature/room-selection`
+- [X] Сценарный тест: TS-09 — ветка `feature/room-selection`
+- [X] Сценарный тест: TS-10 — ветка `feature/room-selection`
 - [ ] Фича: US-09 — Recurring series — ветка `feature/recurrence`
 - [ ] Модульный тест: US-09 — TS-11 — ветка `feature/recurrence`
 - [ ] Модульный тест: US-09 — TS-12 — ветка `feature/recurrence`
@@ -124,8 +124,8 @@
 
 ## День 9 — 24.12.2026
 
-- [ ] Фича: US-10 — Report — ветка `feature/report`
-- [ ] Сценарный тест: TS-14 — ветка `feature/report`
+- [X] Фича: US-10 — Report — ветка `feature/report`
+- [X] Сценарный тест: TS-14 — ветка `feature/report`
 - [ ] Исправление багов — ветка `fix/bugfixes`
 - [ ] Покрытие строк `Core` не ниже цели (70 %), дописаны недостающие тесты
 - [ ] `ARCHITECTURE.md` и `STORIES.md` сверены с кодом
@@ -157,9 +157,9 @@
 | 5 | Booking rules | US-05 | `feature/booking-rules-cancel` | 7 | — | ✅ |
 | 6 | Cancel booking | US-06 | `feature/booking-rules-cancel` | 7 | — | ✅ |
 | 7 | Waitlist | US-07 | `feature/waitlist` | 7 | — | ✅ |
-| 8 | Room selection | US-08 | `feature/room-selection` | 8 | — | ⬜ |
+| 8 | Room selection | US-08 | `feature/room-selection` | 8 | — | ✅ |
 | 9 | Recurring series | US-09 | `feature/recurrence` | 8 | — | ⬜ |
-| 10 | Report | US-10 | `feature/report` | 9 | — | ⬜ |
+| 10 | Report | US-10 | `feature/report` | 9 | — | ✅ |
 | 11 | No booking in past | US-11 | `feature/no-past-booking` | 9 | — | ⬜ |
 | 12 | Weekend rollover | US-12 | `feature/weekend-rollover` | 9 | — | ⬜ |
 
