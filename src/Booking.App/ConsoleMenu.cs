@@ -24,7 +24,7 @@ public class ConsoleMenu
         while (true)
         {
             Console.WriteLine();
-            Console.WriteLine("┌─ Выберите действие  ────────────────────-──┐");
+            Console.WriteLine("┌─ Выберите действие  ───────────────────────┐");
             Console.WriteLine("|  1 - Забронировать комнату                 |");
             Console.WriteLine("|  2 - Отменить бронь                        |");
             Console.WriteLine("|  3 - Встать в лист ожидания                |");
@@ -69,7 +69,7 @@ public class ConsoleMenu
     private void BookRoom(string username)
     {
         Console.Write("Введите дату (DD.MM.YYYY): ");
-        string rawDate = Console.ReadLine() ;
+        string? rawDate = Console.ReadLine() ;
 
         if (!TryParseDate(rawDate, out DateOnly date))
         {
@@ -79,13 +79,13 @@ public class ConsoleMenu
 
         ShowRooms();
         Console.Write("Выберите комнату: ");
-        string roomName = Console.ReadLine() ;
+        string? roomName = Console.ReadLine() ;
 
         Console.Write("Введите начало брони (HH:MM): ");
-        string rawStart = Console.ReadLine() ;
+        string? rawStart = Console.ReadLine() ;
 
         Console.Write("Введите окончание брони (HH:MM): ");
-        string rawEnd = Console.ReadLine() ;
+        string? rawEnd = Console.ReadLine() ;
 
         if (!TryParseTime(rawStart, out TimeOnly start) || !TryParseTime(rawEnd, out TimeOnly end))
         {
@@ -114,10 +114,10 @@ public class ConsoleMenu
         Console.WriteLine($"Результат: {result}");
 
         if (result == BookingResult.Success)
-        {
-            Console.WriteLine("Ваша бронь:");
+        {            
             IReadOnlyList<RoomBooking> all = _bookings.AllBookings();
             RoomBooking last = all[all.Count - 1];
+            Console.WriteLine("Ваша бронь:");
             Console.WriteLine($"{last.Id} | {last.RoomName} | {last.Range.Date}, {last.Range.Start} - {last.Range.End} | {last.User} | {last.Status}");
             return;
         }
@@ -169,7 +169,7 @@ public class ConsoleMenu
     private void EnqueueWaitlist(string username)
     {
         Console.Write("Введите дату (DD.MM.YYYY): ");
-        string rawDate = Console.ReadLine() ;
+        string? rawDate = Console.ReadLine() ;
 
         if (!TryParseDate(rawDate, out DateOnly date))
         {
@@ -179,12 +179,12 @@ public class ConsoleMenu
 
         ShowRooms();
         Console.Write("Выберите комнату: ");
-        string roomName = Console.ReadLine() ;
+        string? roomName = Console.ReadLine() ;
 
         Console.Write("Введите начало брони (HH:MM): ");
-        string rawStart = Console.ReadLine() ;
+        string? rawStart = Console.ReadLine() ;
         Console.Write("Введите окончание брони (HH:MM): ");
-        string rawEnd = Console.ReadLine() ;
+        string? rawEnd = Console.ReadLine() ;
 
         if (!TryParseTime(rawStart, out TimeOnly start) || !TryParseTime(rawEnd, out TimeOnly end))
         {
@@ -244,7 +244,7 @@ public class ConsoleMenu
     private string LogIn()
     {
         Console.Write("Введите username: ");
-        string username = Console.ReadLine();
+        string? username = Console.ReadLine();
         Console.WriteLine($"Добро пожаловать, {username}!");
         return username;
     }
@@ -323,7 +323,8 @@ public class ConsoleMenu
         {
             IReadOnlyList<RoomBooking> all = _bookings.AllBookings();
             RoomBooking last = all[all.Count - 1];
-            Console.WriteLine($"Номер вашей брони: {last.Id}");
+            Console.WriteLine("Ваша бронь:");
+            Console.WriteLine($"{last.Id} | {last.RoomName} | {last.Range.Date}, {last.Range.Start} - {last.Range.End} | {last.User} | {last.Status}");
             return true;
         }
 
