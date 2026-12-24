@@ -9,12 +9,14 @@ public class ConsoleMenu
     private readonly IBookingService _bookings;
     private readonly IWaitlist _waitlist;
     private readonly IRoomRepository _rooms;
+    private readonly IReportService _reports;
 
-    public ConsoleMenu(IBookingService bookings, IWaitlist waitlist, IRoomRepository rooms)
+    public ConsoleMenu(IBookingService bookings, IWaitlist waitlist, IRoomRepository rooms, IReportService reports)
     {
         _bookings = bookings;
         _waitlist = waitlist;
         _rooms = rooms;
+        _reports = reports;
     }
 
     public void Run()
@@ -23,17 +25,19 @@ public class ConsoleMenu
         while (true)
         {
             Console.WriteLine();
-            Console.WriteLine("┌─ Выберите действие  ───────────────────────┐");
-            Console.WriteLine("|  1 - Забронировать конкретную комнату      |");
-            Console.WriteLine("|  2 - Подобрать комнату под мои требования  |");
-            Console.WriteLine("|  3 - Отменить бронь                        |");
-            Console.WriteLine("|  4 - Встать в очередь                      |");
-            Console.WriteLine("|  5 - Показать все брони                    |");
-            Console.WriteLine("|  6 - Показать все комнаты                  |");
-            Console.WriteLine("|  7 - Показать заявки в очереди             |");
-            Console.WriteLine("|  8 - Войти под другой учётной записью      |");
-            Console.WriteLine("|  Чтобы выйти, введите любой другой символ  |");
-            Console.WriteLine("└────────────────────────────────────────────┘");
+            Console.WriteLine("┌─ Выберите действие  ──────────────────────────┐");
+            Console.WriteLine("|  1 - Забронировать конкретную комнату         |");
+            Console.WriteLine("|  2 - Подобрать комнату под мои требования     |");
+            Console.WriteLine("|  3 - Отменить бронь                           |");
+            Console.WriteLine("|  4 - Изменить статус брони на 'Completed'     |");
+            Console.WriteLine("|  5 - Встать в очередь                         |");
+            Console.WriteLine("|  6 - Показать все брони                       |");
+            Console.WriteLine("|  7 - Показать все комнаты                     |");
+            Console.WriteLine("|  8 - Показать заявки в очереди                |");
+            Console.WriteLine("|  9 - Показать отчёт за период                 |");
+            Console.WriteLine("|  0 - Войти под другой учётной записью         |");
+            Console.WriteLine("|  Чтобы выйти, введите любой другой символ     |");
+            Console.WriteLine("└───────────────────────────────────────────────┘");
             Console.WriteLine();
 
             string? input = Console.ReadLine();
@@ -49,18 +53,24 @@ public class ConsoleMenu
                     CancelBooking(username);
                     break;
                 case "4":
-                    EnqueueWaitlist(username);
+                    CompleteBooking(username);
                     break;
                 case "5":
-                    ShowBookings();
+                    EnqueueWaitlist(username);
                     break;
                 case "6":
-                    ShowRooms();
+                    ShowBookings();
                     break;
                 case "7":
-                    ShowWaitlist();
+                    ShowRooms();
                     break;
                 case "8":
+                    ShowWaitlist();
+                    break;
+                case "9":
+                    ShowReport();
+                    break;
+                case "0":
                     username = LogIn();
                     break;
                 default:
@@ -126,6 +136,16 @@ public class ConsoleMenu
         else Console.WriteLine("Бронь не найдена или уже отменена.");
     }
 
+    private void CompleteBooking(string username)
+    {
+        Console.Write("Введите номер брони: ");
+        string id = Console.ReadLine() ?? string.Empty;
+
+        bool ok = _bookings.Complete(id, username);
+        Console.WriteLine(ok ? "Бронь завершена." : "Не удалось завершить бронь.");
+    }
+
+
     // 4. Встать в очередь
     private void EnqueueWaitlist(string username)
     {
@@ -183,8 +203,34 @@ public class ConsoleMenu
             Console.WriteLine($"{we.Id} | {we.RoomName} | {we.Range.Date}, {we.Range.Start} - {we.Range.End} | {we.RequiredCapacity} чел. | Оборудование: {we.RequiredEquipment} |  {we.User}");
         }
     }
+    
+    // Отчёт
+    private void ShowReport()
+    {
+        Console.Write("Комната: ");
+        string roomName = Console.ReadLine() ?? string.Empty;
 
-    // 8. Вход
+        Console.Write("Начало периода с (DD.MM.YYYY): ");
+        if (!TryParseDate(Console.ReadLine(), out DateOnly from))
+        {
+            Console.WriteLine("Неверный формат даты.");
+            return;
+        }
+
+        Console.Write("Окончание периода (DD.MM.YYYY): ");
+        if (!TryParseDate(Console.ReadLine(), out DateOnly to))
+        {
+            Console.WriteLine("Неверный формат даты.");
+            return;
+        }
+
+        UtilizationReport report = _reports.GetUtilization(roomName, from, to);
+        Console.WriteLine($"Занятые часы: {report.OccupiedHours} ч.");
+        Console.WriteLine($"Доступные часы: {report.AvailableHours} ч.");
+        Console.WriteLine($"Всё рабочее время: {report.TotalHours} ч.");
+    }
+
+    // Вход
     private string LogIn()
     {
         Console.Write("Введите username: ");

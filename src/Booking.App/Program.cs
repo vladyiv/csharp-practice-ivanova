@@ -20,7 +20,8 @@ namespace Booking.App
 
             BookingService service = new BookingService(repo, waitlist, selector, clock);
 
-            ConsoleMenu menu = new ConsoleMenu(service, waitlist, repo);
+            ReportService reports = new ReportService(service);
+            ConsoleMenu menu = new ConsoleMenu(service, waitlist, repo, reports);
             menu.Run();
         }
     }
