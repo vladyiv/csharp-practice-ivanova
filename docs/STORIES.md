@@ -23,7 +23,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @vladyiv |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -41,7 +41,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @vladyiv |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -59,7 +59,7 @@
 | **Приоритет** | Must |
 | **Оценка** | M |
 | **Ответственный** | @vladyiv |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -77,7 +77,7 @@
 | **Приоритет** | Must |
 | **Оценка** | M |
 | **Ответственный** | @vladyiv |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -95,7 +95,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @vladyiv |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -115,7 +115,7 @@
 | **Приоритет** | Must |
 | **Оценка** | S |
 | **Ответственный** | @vladyiv |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -133,7 +133,7 @@
 | **Приоритет** | Must |
 | **Оценка** | M |
 | **Ответственный** | @vladyiv |
-| **Статус** | ⬜ не начато |
+| **Статус** | ✅ готово |
 
 **Критерии приёмки:**
 
@@ -249,7 +249,7 @@ ___
 | **Ожидаемый результат** | Шаг 1 — ok; шаги 2–3 — `ArgumentException` |
 | **Тестовые данные** | (10:00, 11:00, ok), (11:00, 10:00, fail), (10:00, 10:00, fail) |
 | **Автотест** | `TimeRangeScenarios.TS01_Ctor_ValidatesStartBeforeEnd` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ---
 
@@ -264,7 +264,7 @@ ___
 | **Ожидаемый результат** | Шаг 1 — бронь создана; шаги 2–3 — конфликт |
 | **Тестовые данные** | (`TimeRange(2026-12-15, 11:00, 12:00)`, ok), (`TimeRange(2026-12-15, 10:30, 11:30)`, fail), (`TimeRange(2026-12-15, 10:30, 10:45)`, fail) |
 | **Автотест** | `OverlapScenarios.TS02_Overlaps_ReturnsExpected` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-03. Room registration
 
@@ -277,7 +277,7 @@ ___
 | **Ожидаемый результат** | Шаг 1 — комната сохранена со свойствами; шаги 2–3 — `ArgumentException` |
 | **Тестовые данные** | Комната R-1, вместимость 6, прожектор; Комната R-2, вместимость 0; Комната, название "" |
 | **Автотест** | `RoomScenarios.TS03_Create_ValidatesProperties` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-04. Successful booking
 
@@ -290,7 +290,7 @@ ___
 | **Ожидаемый результат** | Бронь создана, статус Active |
 | **Тестовые данные** | Комната R-1, `TimeRange(2026-12-15, 10:00, 11:00)` |
 | **Автотест** | `BookingScenarios.TS04_Create_OnFreeSlot_Succeeds` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-05. Booking conflict
 
@@ -303,7 +303,7 @@ ___
 | **Ожидаемый результат** | Конфликт, бронь не создаётся |
 | **Тестовые данные** | Комната R-1, `TimeRange(2026-12-15, 10:30, 11:30)` |
 | **Автотест** | `BookingScenarios.TS05_Create_OnConflict_IsRejected` |
-| **Статус** | ⬜ не автоматизирован |
+| **Статус** | ✅ автоматизирован |
 
 ### TS-06. Working hours and max duration
 
@@ -454,10 +454,10 @@ ___
 
 | История | Приоритет | Test Stories | Автотесты | Статус |
 |---|---|---|---|---|
-| US-01 | Must | TS-01 | `TimeRangeScenarios.TS01_Ctor_ValidatesStartBeforeEnd` | ⬜ |
-| US-02 | Must | TS-02, TS-05 | `OverlapScenarios.TS02_Overlaps_ReturnsExpected`, `BookingScenarios.TS05_Create_OnConflict_IsRejected` | ⬜ |
-| US-03 | Must | TS-03 | `RoomScenarios.TS03_Create_ValidatesProperties` | ⬜ |
-| US-04 | Must | TS-04, TS-05 | `BookingScenarios.TS04_Create_OnFreeSlot_Succeeds`, `BookingScenarios.TS05_Create_OnConflict_IsRejected` | ⬜ |
+| US-01 | Must | TS-01 | `TimeRangeScenarios.TS01_Ctor_ValidatesStartBeforeEnd` | ✅ |
+| US-02 | Must | TS-02, TS-05 | `OverlapScenarios.TS02_Overlaps_ReturnsExpected`, `BookingScenarios.TS05_Create_OnConflict_IsRejected` | ✅ |
+| US-03 | Must | TS-03 | `RoomScenarios.TS03_Create_ValidatesProperties` | ✅ |
+| US-04 | Must | TS-04, TS-05 | `BookingScenarios.TS04_Create_OnFreeSlot_Succeeds`, `BookingScenarios.TS05_Create_OnConflict_IsRejected` | ✅ |
 | US-05 | Must | TS-06 | `BookingRulesScenarios.TS06_WorkingHoursAndDuration` | ⬜ |
 | US-06 | Must | TS-07 | `CancellationScenarios.TS07_Cancel_ActiveTwiceNonExistent` | ⬜ |
 | US-07 | Must | TS-08, TS-09 | `WaitlistScenarios.TS08_EnqueueAndHandoff`, `WaitlistScenarios.TS09_SkipsUnsuitable_AssignsNext` | ⬜ |
