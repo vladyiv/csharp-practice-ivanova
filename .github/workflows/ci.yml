@@ -101,7 +101,7 @@ jobs:
       - name: Coverage report
         if: steps.solution.outputs.file != ''
         run: |
-          if ! find **/coverage.cobertura.xml >/dev/null 2>&1; then
+          if ! find TestResults/*/coverage.cobertura.xml >/dev/null 2>&1; then
             echo "::warning title=Покрытие::Данные о покрытии не найдены. Проверьте, что в тестовом проекте есть пакет coverlet.collector."
             exit 0
           fi
@@ -110,7 +110,7 @@ jobs:
             exit 0
           fi
           dotnet tool restore
-          dotnet reportgenerator -reports:"**/coverage.cobertura.xml" -targetdir:coverage-report -reporttypes:"TextSummary;MarkdownSummaryGithub"
+          dotnet reportgenerator -reports:"TestResults/*/coverage.cobertura.xml" -targetdir:coverage-report -reporttypes:"TextSummary;MarkdownSummaryGithub"
           cat coverage-report/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
           line=$(grep -m 1 'Line coverage:' coverage-report/Summary.txt | grep -oE '[0-9]+([.,][0-9]+)?' | head -n 1 | tr ',' '.')
           echo "Покрытие строк Core: ${line}% (цель: ${COVERAGE_TARGET}%)"
