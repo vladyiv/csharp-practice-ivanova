@@ -8,14 +8,16 @@ public class BookingService : IBookingService
 {
     private readonly IRoomRepository _rooms;
     private readonly IWaitlist _waitlist;
+    private readonly IRoomSelector _selector;
     private readonly List<RoomBooking> _bookings = new List<RoomBooking>();
     private readonly TimeProvider _clock;
     private int _nextBookingId = 1;
 
-    public BookingService(IRoomRepository rooms, IWaitlist waitlist, TimeProvider clock)
+    public BookingService(IRoomRepository rooms, IWaitlist waitlist, IRoomSelector selector, TimeProvider clock)
     {
         _rooms = rooms;
         _waitlist = waitlist;
+        _selector = selector;
         _clock = clock;
     }
 
@@ -37,6 +39,15 @@ public class BookingService : IBookingService
         RoomBooking booking = new RoomBooking($"B-{_nextBookingId++}", roomName, range, user);
         _bookings.Add(booking);
         return BookingResult.Success;
+    }
+
+    public BookingResult CreateByRequirements(RoomRequirements requirements, TimeRange range, string user)
+    {
+        Room? room = _selector.Select(requirements);
+        if (room is null)
+            return BookingResult.NoSuitableRoom;
+
+        return Create(room.Name, range, user);
     }
 
     public bool Cancel(string bookingId)
