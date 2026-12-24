@@ -23,13 +23,9 @@ public class BookingService : IBookingService
 
     public BookingResult Create(string roomName, TimeRange range, string user)
     {
-        if (!BookingRules.NotInPast(range, _clock.GetUtcNow()))
-        {
-            Console.WriteLine("");
-            return BookingResult.InPast;
-        }
-
-            if (!BookingRules.WithinWorkingHours(range)) return BookingResult.OutsideWorkingHours;
+        if (!BookingRules.NotInPast(range, _clock.GetUtcNow())) return BookingResult.InPast;
+        
+        if (!BookingRules.WithinWorkingHours(range)) return BookingResult.OutsideWorkingHours;
 
         if (!BookingRules.WithinMaxDuration(range)) return BookingResult.ExceedsMaxDuration;
 
@@ -43,7 +39,6 @@ public class BookingService : IBookingService
         RoomBooking booking = new RoomBooking($"B-{_nextBookingId++}", roomName, range, user);
         _bookings.Add(booking);
 
-        Console.WriteLine("Успешно!");
         return BookingResult.Success;
     }
 
