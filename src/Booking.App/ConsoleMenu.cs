@@ -21,6 +21,8 @@ public class ConsoleMenu
 
     public void Run()
     {
+        //_bookings.Create("R-1", new TimeRange(new DateOnly(2026, 12, 25), new TimeOnly(12, 0), new TimeOnly(13, 0)), "vlada");
+        //_bookings.Create("R-1", new TimeRange(new DateOnly(2026, 12, 25), new TimeOnly(13, 0), new TimeOnly(14, 0)), "notvlada");
         string username = LogIn();
         while (true)
         {
