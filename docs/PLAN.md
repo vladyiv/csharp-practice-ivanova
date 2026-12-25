@@ -32,16 +32,14 @@
 | Занятие 2 | Репозиторий и план | день 2–3 | 15.12.2026 – 16.12.2026 | ✅ |
 | **КТ2** | Репозиторий из шаблона, коллабораторы, два ruleset | конец дня 3 | 16.12.2026 | ✅ |
 | **КТ3** | PR с `PLAN.md` одобрен `sa-teach` и влит | конец дня 3 | 16.12.2026 | ✅ |
-| Занятие 3 | Истории и архитектура | день 4–5 | 17.12.2026 – 18.12.2026 | 🔄 |
-| **КТ4** | `STORIES.md` и `ARCHITECTURE.md` влиты | конец дня 5 | 18.12.2026 | 🔄 |
-| **КТ5** | Скелет решения влит, CI зелёный | конец дня 6 | 21.12.2026 | ⬜ |
-| Занятие 4 | Ревью кода, истории веток и тестов; досрочная защита по желанию | один из дней 6–9 | 21.12.2026 – 24.12.2026 | ⬜ |
-| 🧊 **Code freeze** | Все фичи в `main`, покрытие `Core` не ниже цели; дальше только `fix/...` и `docs/...` | конец дня 9 |  24.12.2026 | ⬜ |
-| Занятие 5 | README, самопроверка, **презентация 10 + 5 мин** | день 10 |  25.12.2026 | ⬜ |
+| Занятие 3 | Истории и архитектура | день 4–5 | 17.12.2026 – 18.12.2026 | ✅ |
+| **КТ4** | `STORIES.md` и `ARCHITECTURE.md` влиты | конец дня 5 | 18.12.2026 | ✅ |
+| **КТ5** | Скелет решения влит, CI зелёный | конец дня 6 | 21.12.2026 | ✅ |
+| Занятие 4 | Ревью кода, истории веток и тестов; досрочная защита по желанию | один из дней 6–9 | 21.12.2026 – 24.12.2026 | ✅ |
+| 🧊 **Code freeze** | Все фичи в `main`, покрытие `Core` не ниже цели; дальше только `fix/...` и `docs/...` | конец дня 9 |  24.12.2026 | ✅ |
+| Занятие 5 | README, самопроверка, **презентация 10 + 5 мин** | день 10 |  25.12.2026 | ✅ |
 
 Статусы: ⬜ не начато · 🔄 в работе · ✅ готово · ⚠️ с опозданием
-
-*Будет дополняться по ходу разработки.*
 
 ---
 
@@ -60,7 +58,7 @@
 - [X] Добавила Collaborators: `sa-teach`, приглашение принято
 - [X] Настроила слияние: только merge commit, автоудаление веток выключено
 - [X] Rulesets protect-main и keep-branches активны, пробный push в main отклонён
-- [ ] Оставила ссылку на репозиторий в треде брони
+- [ ] ~Оставила ссылку на репозиторий в треде брони~ не возникло необходимости
 
 ### День 3 — 16.12.2026
 
@@ -80,62 +78,60 @@
 - [X] Структура решения и правило зависимостей в `ARCHITECTURE.md`
 - [X] Mermaid-диаграммы: классов, последовательности или компонентов
 - [X] Обоснование структур данных и паттернов, раздел тестируемости
-- [ ] PR `docs/architecture` влит (КТ4)
+- [X] PR `docs/architecture` влит (КТ4)
 
 # План работы: Бронирование переговорных
 
 ## День 6 — 21.12.2026
 
-- [ ] PR `chore/skeleton`: решение, проекты `Core` / `App` / `Tests`, папки, интерфейсы, CI зелёный (КТ5)
-- [ ] Включена обязательная проверка `build-and-test` в ruleset `protect-main`
-- [ ] Фича: US-01 — Time range — ветка `feature/time-range-overlaps`
-- [ ] Фича: US-02 — Overlaps — ветка `feature/time-range-overlaps`
-- [ ] Модульный тест: US-01 — ветка `feature/time-range-overlaps`
-- [ ] Модульный тест: US-02 — ветка `feature/time-range-overlaps`
-- [ ] Фича: US-03 — Rooms — ветка `feature/rooms-booking`
-- [ ] Фича: US-04 — Book a room — ветка `feature/rooms-booking`
-- [ ] Модульный тест: US-03 — ветка `feature/rooms-booking`
-- [ ] Модульный тест: US-04 — ветка `feature/rooms-booking`
-- [ ] Сценарный тест: TS-01 — ветка `test/scenarios-booking-core`
-- [ ] Сценарный тест: TS-02 — ветка `test/scenarios-booking-core`
-- [ ] Сценарный тест: TS-03 — ветка `test/scenarios-booking-core`
-- [ ] Сценарный тест: TS-04 — ветка `test/scenarios-booking-core`
-- [ ] Сценарный тест: TS-05 — ветка `test/scenarios-booking-core`
+- [X] PR `chore/skeleton`: решение, проекты `Core` / `App` / `Tests`, папки, интерфейсы, CI зелёный (КТ5)
+- [X] Включена обязательная проверка `build-and-test` в ruleset `protect-main`
+- [X] Фича: US-01 — Time range — ветка `feature/time-range-overlaps`
+- [X] Фича: US-02 — Overlaps — ветка `feature/time-range-overlaps`
+- [X] Модульный тест: US-01 — TS-01 — ветка `feature/time-range-overlaps`
+- [X] Модульный тест: US-02 — TS-02 — ветка `feature/time-range-overlaps`
+- [X] Фича: US-03 — Rooms — ветка `feature/rooms-booking`
+- [X] Фича: US-04 — Book a room — ветка `feature/rooms-booking`
+- [X] Модульный тест: US-03 — TS-03 — ветка `feature/rooms-booking`
+- [X] Модульный тест: US-04 — Booking — ветка `feature/rooms-booking`
+- [X] Сценарный тест: TS-04 — ветка `feature/rooms-booking`
+- [X] Сценарный тест: TS-05 — ветка `feature/rooms-booking`
 
 ## День 7 — 22.12.2026
 
-- [ ] Фича: US-05 — Booking rules — ветка `feature/booking-rules-cancel`
-- [ ] Фича: US-06 — Cancel booking — ветка `feature/booking-rules-cancel`
-- [ ] Модульный тест: US-05 — ветка `feature/booking-rules-cancel`
-- [ ] Модульный тест: US-06 — ветка `feature/booking-rules-cancel`
-- [ ] Фича: US-07 — Waitlist — ветка `feature/waitlist`
-- [ ] Модульный тест: US-07 — ветка `feature/waitlist`
-- [ ] Сценарный тест: TS-06 — ветка `test/scenarios-rules-cancel`
-- [ ] Сценарный тест: TS-07 — ветка `test/scenarios-rules-cancel`
-- [ ] Сценарный тест: TS-08 — ветка `test/scenarios-waitlist`
+- [X] Фича: US-05 — Booking rules — ветка `feature/booking-rules-cancel`
+- [X] Фича: US-06 — Cancel booking — ветка `feature/booking-rules-cancel`
+- [X] Модульный тест: US-05 — TS-06 — ветка `feature/booking-rules-cancel`
+- [X] Модульный тест: US-06 — Booking.TryCancel — ветка `feature/booking-rules-cancel`
+- [X] Сценарный тест: TS-07 — ветка `feature/booking-rules-cancel`
+- [X] Фича: US-07 — Waitlist — ветка `feature/waitlist`
+- [X] Модульный тест: US-07 — WaitlistEntry.IsSuitable — ветка `feature/waitlist`
+- [X] Сценарный тест: TS-08 — ветка `feature/waitlist`
 - [ ] Промежуточная проверка покрытия `Core` (отчёт в CI → Summary)
 
 ## День 8 — 23.12.2026
 
-- [ ] Фича: US-08 — Room selection — ветка `feature/room-selection`
-- [ ] Модульный тест: US-08 — ветка `feature/room-selection`
-- [ ] Фича: US-09 — Recurring series — ветка `feature/recurrence`
-- [ ] Модульный тест: US-09 — ветка `feature/recurrence`
-- [ ] Сценарный тест: TS-09 — ветка `test/scenarios-room-selection`
-- [ ] Сценарный тест: TS-10 — ветка `test/scenarios-room-selection`
-- [ ] Сценарный тест: TS-11 — ветка `test/scenarios-recurrence`
-- [ ] Сценарный тест: TS-12 — ветка `test/scenarios-recurrence`
-- [ ] Сценарный тест: TS-13 — ветка `test/scenarios-recurrence`
+- [X] Фича: US-08 — Room selection — ветка `feature/room-selection`
+- [X] Модульный тест: US-08 — RoomSelector.Select — ветка `feature/room-selection`
+- [X] Сценарный тест: TS-09 — ветка `feature/room-selection`
+- [X] Сценарный тест: TS-10 — ветка `feature/room-selection`
+- [ ] ~Фича: US-09 — Recurring series — ветка `feature/recurrence`~ — сокращено по необходимости
+- [ ] ~Модульный тест: US-09 — TS-11 — ветка `feature/recurrence`~ — сокращено по необходимости
+- [ ] ~Модульный тест: US-09 — TS-12 — ветка `feature/recurrence`~ — сокращено по необходимости
+- [ ] ~Модульный тест: US-09 — TS-13 — ветка `feature/recurrence`~ — сокращено по необходимости
 
 ## День 9 — 24.12.2026
 
-- [ ] Фича: US-10 — Report — ветка `feature/report`
-- [ ] Модульный тест: US-10 — ветка `feature/report`
-- [ ] Исправление багов — ветка `fix/bugfixes`
-- [ ] Сценарный тест: TS-14 — ветка `test/scenarios-report`
-- [ ] Покрытие строк `Core` не ниже цели (70 %), дописаны недостающие тесты
-- [ ] `ARCHITECTURE.md` и `STORIES.md` сверены с кодом
-- [ ] 🧊 **Code freeze до 23:59:** все фичи влиты в `main`, CI на `main` зелёный
+- [X] Фича: US-10 — Report — ветка `feature/report`
+- [X] Сценарный тест: TS-14 — ветка `feature/report`
+- [X] Исправление багов — ветка `fix/general-bug-fix`
+- [X] Покрытие строк `Core` не ниже цели (70 %), дописаны недостающие тесты
+- [X] `ARCHITECTURE.md` и `STORIES.md` сверены с кодом
+- [X] *Дополнительно (could):* Фича: US-11 — No booking in past — ветка `feature/no-past-booking` — реализовано в Booking Rules
+- [ ] ~*Дополнительно (could):* Фича: US-12 — Weekend rollover — ветка `feature/weekend-rollover`~ — сокращено по необходимости
+- [ ] ~*Дополнительно (could):* Модульный тест: US-11 — TS-16 — ветка `feature/weekend-rollover`~ — сокращено по необходимости
+- [ ] ~*Дополнительно (could):* Сценарный тест: TS-15 — ветка `feature/no-past-booking`~ — сокращено по необходимости
+- [X] 🧊 **Code freeze до 23:59:** все фичи влиты в `main`, CI на `main` зелёный
 
 ## День 10 — 25.12.2026
 
@@ -152,18 +148,18 @@
 
 | # | Фича | US | Ветка | День | PR | Статус |
 |---|------|----|-------|------|----|--------|
-| 1 | Time range | US-01 | `feature/time-range-overlaps` | 6 | — | ⬜ |
-| 2 | Overlap check | US-02 | `feature/time-range-overlaps` | 6 | — | ⬜ |
-| 3 | Rooms | US-03 | `feature/rooms-booking` | 6 | — | ⬜ |
-| 4 | Book a room | US-04 | `feature/rooms-booking` | 6 | — | ⬜ |
-| 5 | Booking rules | US-05 | `feature/booking-rules-cancel` | 7 | — | ⬜ |
-| 6 | Cancel booking | US-06 | `feature/booking-rules-cancel` | 7 | — | ⬜ |
-| 7 | Waitlist | US-07 | `feature/waitlist` | 7 | — | ⬜ |
-| 8 | Room selection | US-08 | `feature/room-selection` | 8 | — | ⬜ |
+| 1 | Time range | US-01 | `feature/time-range-overlaps` | 6 | #15 | ✅ |
+| 2 | Overlap check | US-02 | `feature/time-range-overlaps` | 6 | #15 | ✅ |
+| 3 | Rooms | US-03 | `feature/rooms-booking` | 6 | #16 | ✅ |
+| 4 | Book a room | US-04 | `feature/rooms-booking` | 6 | #16 | ✅ |
+| 5 | Booking rules | US-05 | `feature/booking-rules-cancel` | 7 | #18 | ✅ |
+| 6 | Cancel booking | US-06 | `feature/booking-rules-cancel` | 7 | #18 | ✅ |
+| 7 | Waitlist | US-07 | `feature/waitlist` | 7 | #19 | ✅ |
+| 8 | Room selection | US-08 | `feature/room-selection` | 8 | #21 | ✅ |
 | 9 | Recurring series | US-09 | `feature/recurrence` | 8 | — | ⬜ |
-| 10 | Report | US-10 | `feature/report` | 9 | — | ⬜ |
-
-*Будет дополняться по ходу разработки.*
+| 10 | Report | US-10 | `feature/report` | 9 | — | ✅ |
+| 11 | No booking in past | US-11 | `feature/no-past-booking` | 9 | — | ⬜ |
+| 12 | Weekend rollover | US-12 | `feature/weekend-rollover` | 9 | — | ⬜ |
 
 ---
 
@@ -174,15 +170,30 @@
 | Недооценила сложность реализации фичи | Упрощу, чтобы новая версия отвечала основным требованиям (Must), но не была избыточна |
 | Не укладываюсь в дедлайн | Предупрежу преподавателя, расставлю приоритеты задач, чтобы успеть сделать самое важное |
 | Забыла отправить коммит после реализации фичи или отправила с ошибкой | Постараюсь вообще такого не допускать, поставлю напоминание и буду каждый раз сверяться с чек-листом перед отправкой |
-
-*Будет дополняться по ходу разработки.*
+| Внезапно захотела добавить новую фичу под конец разработки | Сделаю новую ветку для фичи и теста (главное — уложиться до Code freeze) |
 
 ---
 
 ## 6. Ретроспектива
 
-- **Что получилось:**
-- **Что сделала бы иначе:**
-- **Чему научилась:**
+Чему научилась:
+- Оформлению pull request'ов;
+- Оформлению .md-файлов и git-репозитория в целом;
+- Работе с множеством веток;
+- Работе с временем в C#;
+- Работе с флагами в C#;
+- Работе в C# много с чем, чего я уже не назову (старалась использовать то, что уже хотя бы немного знаю).
 
-*Будет заполнено в день 10 — 25.12.2026.*
+Что получилось:
+- Реализация 9 функций, доступных из меню;
+- 20+ тестовых методов xUnit с покрытием >70% кода;
+- Оформление git-репозитория по заданным критериям;
+- Анализ запланированных фич и расстановка приоритетов при нехватки времени;
+- Путь проекта от создания до реализации.
+
+Что сделала бы иначе:
+- Более ответственно подошла бы к составлению плана работы, чтобы не пришлось всё менять в последний момент.
+- Более реалистично прикинула бы масштаб работы, чтобы сразу расставить приоритеты по важности и знать, что и где можно сократить
+- Если было бы можно, не создавала бы столько веток — довольно тяжело было делать коммиты каждую секунду с разных веток и ещё и согласовывать изменения через main.
+- Опять же, если бы можно было, не расписывала бы так подробно каждый pull request.
+- Если было бы больше времени, оформила бы интерфейс в виде html-сайта и подключила бы базу данных.

@@ -77,11 +77,11 @@ jobs:
           fi
 
       # 3. Установить .NET 10 SDK.
-      - name: Setup .NET 10
+      - name: Setup .NET 11
         if: steps.solution.outputs.file != ''
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       # 4. Собрать решение в Release. Ошибка компиляции — красный ❌.
       - name: Build
@@ -93,7 +93,7 @@ jobs:
       - name: Test
         if: steps.solution.outputs.file != ''
         run: >-
-          dotnet test "${{ steps.solution.outputs.file }}" --no-build --configuration Release
+          dotnet test "${{ steps.solution.outputs.file }}" --configuration Release
           --collect:"XPlat Code Coverage" --results-directory TestResults
 
       # 6. Построить отчёт о покрытии (ReportGenerator из файла dotnet-tools.json)
@@ -101,7 +101,7 @@ jobs:
       - name: Coverage report
         if: steps.solution.outputs.file != ''
         run: |
-          if ! ls TestResults/*/coverage.cobertura.xml >/dev/null 2>&1; then
+          if ! find TestResults/*/coverage.cobertura.xml >/dev/null 2>&1; then
             echo "::warning title=Покрытие::Данные о покрытии не найдены. Проверьте, что в тестовом проекте есть пакет coverlet.collector."
             exit 0
           fi
