@@ -87,7 +87,7 @@ public class ConsoleMenu
 
         ShowRooms();
         Console.Write("Выберите комнату: ");
-        string? roomName = Console.ReadLine();
+        string roomName = Console.ReadLine() ?? "";
 
         Room? room = _rooms.Get(roomName);
         if (room is null)
@@ -157,7 +157,7 @@ public class ConsoleMenu
     private void CompleteBooking(string username)
     {
         Console.Write("Введите номер брони: ");
-        string id = Console.ReadLine() ?? string.Empty;
+        string id = Console.ReadLine() ?? "";
 
         bool ok = _bookings.Complete(id, username);
         Console.WriteLine(ok ? "Бронь завершена." : "Не удалось завершить бронь.");
@@ -171,12 +171,21 @@ public class ConsoleMenu
 
         ShowRooms();
         Console.Write("Выберите комнату: ");
-        string roomName = Console.ReadLine() ?? string.Empty;
+        string? roomName = Console.ReadLine() ?? "";
+
+        Room? room = _rooms.Get(roomName);
+        if (room is null)
+        {
+            Console.WriteLine("Комната не найдена.");
+            return;
+        }
 
         Console.Write("Введите количество человек: ");
         int capacity = Logic.SafeInputIntPos();
 
-        WaitlistEntry entry = _waitlist.Enqueue(roomName, range, capacity, Equipment.None, username);
+        Equipment eq = ReadEquipment();
+
+        WaitlistEntry entry = _waitlist.Enqueue(roomName, range, capacity, eq, username);
         Console.WriteLine("Ваша заявка в очереди:");
         Console.WriteLine($"{entry.Id} | {entry.RoomName} | {entry.Range.Date}, {entry.Range.Start} - {entry.Range.End} | {entry.RequiredCapacity} чел. | Оборудование: {entry.RequiredEquipment} |  {entry.User}");
     }
@@ -224,8 +233,16 @@ public class ConsoleMenu
     // Отчёт
     private void ShowReport()
     {
+        ShowRooms();
         Console.Write("Комната: ");
-        string roomName = Console.ReadLine() ?? string.Empty;
+        string roomName = Console.ReadLine() ?? "";
+
+        Room? room = _rooms.Get(roomName);
+        if (room is null)
+        {
+            Console.WriteLine("Комната не найдена.");
+            return;
+        }
 
         Console.Write("Начало периода с (DD.MM.YYYY): ");
         if (!TryParseDate(Console.ReadLine(), out DateOnly from))
