@@ -9,9 +9,23 @@
 
 | Проект | Тип | Ответственность | Зависит от |
 |---|---|---|---|
-| `Booling.Core` | classlib | Бизнес-логика: модели, правила, сервисы, интерфейсы | — |
+| `Booking.Core` | classlib | Бизнес-логика: модели, правила, сервисы, интерфейсы | — |
 | `Booking.App` | console  | Ввод-вывод, меню, вызов сервисов Core | `Core` |
 | `Booking.Tests` | xUnit | Модульные и сценарные тесты | `Core` |
+
+`src/Booking.Core` — бизнес-логика:
+
+`Domain/` — TimeRange, Room, Equipment, RoomRequirements, RoomBooking, BookingStatus, BookingResult, WaitlistEntry, UtilizationReport
+
+`Services/` — IBookingService/BookingService, IWaitlist/Waitlist, IRoomSelector/RoomSelector, IReportService/ReportService
+
+`Storage/` — IRoomRepository/InMemoryRoomRepository
+
+`Rules/` — BookingRules
+
+`src/Booking.App` — консольный интерфейс
+
+`tests/Booking.Tests` — xUnit-тесты (модульные + сценарные).
 
 ## 3. Компоненты
 
@@ -56,6 +70,7 @@ classDiagram
         +None
         +Projector
         +Board
+        +VideoConference
     }
 
     class RoomRequirements {
@@ -73,33 +88,27 @@ classDiagram
 
     class BookingStatus {
         <<enum>>
-        +Active
-        +Cancelled
+        +Active        +Cancelled
         +Completed
     }
 
-    class Booking {
-        +int Id
+    class RoomBooking {
+        +string Id
         +string RoomName
         +TimeRange Range
         +string User
         +BookingStatus Status
         +TryCancel() bool
-    }
-
-    class WaitlistEntryStatus {
-        <<enum>>
-        +Waiting
-        +Assigned
-        +Cancelled
+        +TryComplete() bool
     }
 
     class WaitlistEntry {
-        +int Id
+        +string Id
         +string RoomName
         +TimeRange Range
-        +RoomRequirements Requirements
-        +WaitlistEntryStatus Status
+        +int RequiredCapacity
+        +Equipment RequiredEquipment
+        +string User
         +IsSuitable(Room room) bool
     }
 
@@ -110,10 +119,23 @@ classDiagram
         +int TotalHours
     }
 
+    class BookingResult {
+        <<enum>>
+        +Success
+        +Conflict
+        +OutsideWorkingHours
+        +ExceedsMaxDuration
+        +InPast
+        +NoSuitableRoom
+    }
+
     class IBookingService {
         <<interface>>
         +Create(string roomName, TimeRange range, string user) BookingResult
-        +Cancel(int bookingId) bool
+        +CreateByRequirements(RoomRequirements req, TimeRange range, string user) BookingResult
+        +Cancel(string bookingId, string username) bool
+        +Complete(string bookingId, string username) bool
+        +AllBookings() IReadOnlyList~RoomBooking~
     }
 
     class IRoomRepository {
@@ -125,8 +147,9 @@ classDiagram
 
     class IWaitlist {
         <<interface>>
-        +Enqueue(WaitlistEntry entry)
+        +Enqueue(string roomName, TimeRange range, int requiredCapacity, Equipment requiredEquipment, string user) WaitlistEntry
         +TryAssignSlot(Room room, TimeRange range) WaitlistEntry?
+        +All() IReadOnlyList~WaitlistEntry~
     }
 
     class IRoomSelector {
@@ -144,14 +167,21 @@ classDiagram
         -IWaitlist waitlist
         -IRoomSelector selector
         -TimeProvider clock
+        -List~RoomBooking~ bookings
+        -int nextBookingId
         +Create(...) BookingResult
-        +Cancel(...) bool
+        +CreateByRequirements(...) BookingResult
+        +Cancel(string bookingId, string username) bool
+        +Complete(string bookingId, string username) bool
+        +AllBookings() IReadOnlyList~RoomBooking~
     }
 
     class Waitlist {
-        -Queue~WaitlistEntry~ queue
-        +Enqueue(...)
+        -List~WaitlistEntry~ entries
+        -int nextEntryId
+        +Enqueue(...) WaitlistEntry
         +TryAssignSlot(...) WaitlistEntry?
+        +All() IReadOnlyList~WaitlistEntry~
     }
 
     class RoomSelector {
@@ -165,34 +195,23 @@ classDiagram
     }
 
     class InMemoryRoomRepository {
-        +Add(...)
-        +Get(...)
+        +Add(Room room)
+        +Get(string name) Room?
         +All() IReadOnlyList~Room~
     }
 
     class BookingRules {
         <<static>>
         +WithinWorkingHours(TimeRange r) bool
-        +WithinMaxDuration(TimeRange r, TimeSpan max) bool
+        +WithinMaxDuration(TimeRange r) bool
         +NotInPast(TimeRange r, DateTimeOffset now) bool
     }
 
-    class RecurrenceRule {
-        +Expand(DateOnly from, DateOnly to) IEnumerable~TimeRange~
-        +RolloverIfWeekend(DateOnly d) DateOnly
-    }
-
-    class BookingResult {
-        <<enum>>
-        +Success
-        +Conflict
-        +OutsideWorkingHours
-        +ExceedsMaxDuration
-        +InPast
-        +NoSuitableRoom
-    }
-
     class ConsoleMenu {
+        -IBookingService bookings
+        -IWaitlist waitlist
+        -IRoomRepository rooms
+        -IReportService reports
         +Run()
     }
 
@@ -203,16 +222,23 @@ classDiagram
     IReportService <|.. ReportService
 
     ConsoleMenu --> IBookingService
+    ConsoleMenu --> IWaitlist
+    ConsoleMenu --> IRoomRepository
+    ConsoleMenu --> IReportService
+
     BookingService --> IRoomRepository
     BookingService --> IWaitlist
     BookingService --> IRoomSelector
     BookingService --> BookingRules
     BookingService --> BookingResult
     BookingService --> TimeProvider
+    BookingService --> RoomBooking
+
     Waitlist --> WaitlistEntry
     RoomSelector --> RoomRequirements
-    ReportService --> UtilizationReport
     RoomSelector --> IRoomRepository
+    ReportService --> UtilizationReport
+    ReportService --> IBookingService
 ```
 
 ## 5. Ключевой сценарий
@@ -251,7 +277,7 @@ sequenceDiagram
 stateDiagram-v2
     [*] --> Active: Create (свободно)
     Active --> Cancelled: Cancel (TryCancel)
-    Active --> Completed: время прошло (TimeProvider)
+    Active --> Completed: Complete (TryComplete)
     Cancelled --> [*]
     Completed --> [*]
 ```
@@ -261,15 +287,15 @@ stateDiagram-v2
 | Где | Что выбрано | Почему | Сложность |
 |---|---|---|---|
 | Хранение комнат | `List<Room>` в `InMemoryRoomRepository` | Мало комнат, поиск по имени линейный | O(n) |
-| Хранение броней | `List<Booking>` в `BookingService` | Мало броней, проверка пересечений линейная | O(n) |
+| Хранение броней | `List<RoomBooking>` в `BookingService` | Мало броней, проверка пересечений линейная | O(n) |
 | Поиск комнаты по имени | `List<Room>.FirstOrDefault(r => r.Name == name)` | Просто, без лишних структур | O(n) |
-| Проверка пересечений | `bookings.Any(b => b.RoomName == roomName && b.Status == Active && b.Range.Overlaps(range))` | Линейный проход по активным броням | O(n) |
-| Лист ожидания | `Queue<WaitlistEntry>` в `Waitlist` | FIFO: первым пришёл — первым получил слот | O(1) |
-| Выдача слота из очереди | `while (queue.Count > 0) { WaitlistEntry e = queue.Dequeue(); if (e.IsSuitable(room)) return e; }` | Пропуск неподходящих заявок в порядке очереди | O(n) |
-| Подбор комнаты | `RoomSelector.Select + Room.Matches` | Линейный поиск по комнатам | O(n) |
-| Развёртка серии | `yield return` | Не выдаёт бесконечную серию, экономит память | O(k) (k = количество запрашиваемых записей)|
-| Исключения серии | `HashSet<DateOnly>` в `RecurrenceRule`; `if (excluded.Contains(date)){...}` | Быстро и просто| O(1) |
-| Отчёт о загрузке | Подсчёт по `List<Booking>` в `ReportService` за период | Простой проход | O(n) |
+| Проверка пересечений | `foreach` по `_bookings`: `RoomName`, `Status == Active`, `Range.Overlaps` | Линейный проход по активным броням | O(n) |
+| Лист ожидания | `List<WaitlistEntry>` в `Waitlist` | Нужен пропуск неподходящих + удаление конкретной заявки (FIFO по порядку) | O(n) |
+| Выдача слота | `foreach` по `_entries`: `IsSuitable(room)` + `Range == range` → `Remove` | Пропуск неподходящих, выдача первой подходящей | O(n) |
+| Подбор комнаты | `RoomSelector.Select` + `Room.Matches` | Линейный поиск по комнатам | O(n) |
+| Отмена / завершение | `TryCancel` / `TryComplete` + поиск по `Id` | Проверка владельца, переход статуса | O(n) |
+| Генерация id | `_nextBookingId++` (`B-N`), `_nextEntryId++` (`E-N`) | Счётчик экземпляра, детерминированно в тестах | O(1) |
+| Отчёт о загрузке | Подсчёт по `AllBookings()` в `ReportService` | Простой проход | O(n) |
 
 ## 8. Паттерны и принципы
 
@@ -299,29 +325,31 @@ stateDiagram-v2
 
 | Внешняя зависимость | Абстракция | В тестах |
 |---|---|---|
-| Время | `TimeProvider` | `FakeTimeProvider` |
-| Генерация id | Счётчик с префиксом (`R-1`, `R-2` / `E-1`, `E-2`) или явный id из теста | Явные id в тестовых данных (`R-1`, `E-1`); |
-| Хранение комнат | `IRoomRepository` | `InMemoryRoomRepository` |
-| Лист ожидания | `IWaitlist` | `Waitlist` в памяти |
-| Выбор комнаты | `IRoomSelector` | `RoomSelector` в памяти |
+| Время | `TimeProvider` | `FakeTimeProvider` (фиксированная дата, например 2026-12-01) |
+| Генерация id | Счётчик с префиксом (`B-1`, `B-2` / `E-1`, `E-2`) | Явные id в тестовых данных; счётчик сбрасывается на новом экземпляре сервиса/очереди |
+| Хранение комнат | `IRoomRepository` | `InMemoryRoomRepository` с заранее заданными комнатами |
+| Лист ожидания | `IWaitlist` | `Waitlist` в памяти (внешних зависимостей нет) |
+| Подбор комнаты | `IRoomSelector` | `RoomSelector` над тестовым репозиторием |
+| Отчёт | `IReportService` | `ReportService` над `BookingService` в памяти |
 
-**Что и как тестирую:** модульные тесты — правила и расчёты в `BookingRules`, `TimeRange.Overlaps`, `Room.Matches`, `RecurrenceRule`; сценарные тесты — Test Stories на уровне сервисов (`tests/Booking.Tests/Scenarios/`).
+**Что и как тестирую:** модульные тесты — правила и расчёты в `TimeRange` (валидация, `Overlaps`), `Room.Matches`, `BookingRules`, `WaitlistEntry.IsSuitable`, `RoomSelector.Select`, `RoomBooking.TryCancel`/`TryComplete`; сценарные тесты — Test Stories на уровне сервисов (`tests/Booking.Tests/Scenarios/`): `BookingTests`, `CancellationTests`, `WaitlistTests`, `RoomSelectionTests`, `ReportTests`.
 
 ## 11. Решения и компромиссы
 
 | # | Решение | Альтернативы | Почему так |
 |---|---|---|---|
 | 1 | Хранение комнат в памяти (`InMemoryRoomRepository` со `List<Room>`) | JSON-файл, SQLite, CSV | Нет внешних зависимостей + тесты изолированы и быстрые |
-| 2 | Хранение броней в `List<Booking>` внутри `BookingService` | Отдельный репозиторий броней (`IBookingRepository`) | Броней мало, отдельный репозиторий и класс тут необязательны |
+| 2 | Хранение броней в `List<RoomBooking>` внутри `BookingService` | Отдельный репозиторий броней (`IBookingRepository`) | Броней мало, отдельный репозиторий и класс тут необязательны |
 | 3 | Результат бронирования — enum `BookingResult` вместо исключений | `BookingConflictException`, `BookingRuleViolationException` | Это нормальный исход, а не авария — `try/catch` не нужен |
 | 4 | Валидация `TimeRange` и `Room` в конструкторе (`ArgumentException`) | Валидация в сервисе перед созданием | Некорректный `TimeRange` или комната без названия просто не могут существовать, поэтому они отсекаются сразу |
-| 5 | Лист ожидания — `Queue<WaitlistEntry>`, пропуск неподходящих при выдаче слота | Приоритетная очередь | Приоритеты усложнили бы структуру. Обычная очередь отлично справляется с задачей |
-| 6 | Исключения серии — `HashSet<DateOnly>` | `List<DateOnly>` | При проверке «дата исключена?» `HashSet` даёт сложность O(1) вместо O(n), которая была бы в обычном списке |
-| 7 | Развёртка серии (`yield return`) | Материализация в `List` заранее | Серия «каждую среду до 2099» не должна записываться в память полностью - система зависнет. Берутся только нужные встречи |
-| 8 | Время через `TimeProvider` | `DateTime.Now` / `DateTimeOffset.UtcNow` | Тесты с бронью в прошлом и статусом `Completed` требуют фиксированной даты |
-| 9 | Подбор комнаты — `IRoomSelector` + `Room.Matches` | Сортировка по вместимости | Берётся первая подходящая комната, поэтому сортировка не нужна |
-| 10 | Отмена брони — `bool` (`Cancel` / `TryCancel`) | `InvalidOperationException` при повторной отмене | Повторная отмена и несуществующий id — ожидаемые ситуации, для них не требуется исключений |
-| 11 | Оборудование — Флаги `enum Equipment` | `HashSet<string>` / `List<string>` | Комната имеет фиксированный набор характеристик; флаги дают компактную проверку |
+| 5 | Лист ожидания — `List<WaitlistEntry>` (FIFO по порядку), пропуск неподходящих при выдаче слота | `Queue<WaitlistEntry>`, приоритетная очередь | `Queue` не позволяет пропустить неподходящую заявку, не потеряв её, и удалить конкретную. `List` + `IsSuitable` справляется; приоритеты — усложнение |
+| 6 | Идемпотентность отмены/завершения — `bool` (`Cancel` / `TryCancel`, `Complete` / `TryComplete`) | Исключения при повторной отмене | Повторная отмена и несуществующий id — ожидаемые ситуации, для них не требуется исключений |
+| 7 | Время через `TimeProvider` | `DateTime.Now` / `DateTimeOffset.UtcNow` | Тесты с бронью в прошлом (`InPast`) требуют фиксированной даты |
+| 8 | Подбор комнаты — `IRoomSelector` + `Room.Matches` | Сортировка по вместимости | Берётся первая подходящая комната (US-08), сортировка не нужна |
+| 9 | Оборудование — флаги `enum Equipment` | `HashSet<string>` / `List<string>` | Комната имеет фиксированный набор характеристик; флаги дают компактную проверку `(Equipment & required) == required` |
+| 10 | Статус `Completed` — ручное завершение владельцем (`Complete` / `TryComplete`) | Автоматический переход по времени (`CompleteExpired` + `TimeProvider`) | Для демо достаточно ручного; автоматика требует фонового/периодического обновления статусов — усложнение |
+| 11 | Серии (`US-09`) и перенос выходных (`US-12`) не реализованы | `RecurrenceRule` (`yield return`, `HashSet<DateOnly>`, `RolloverIfWeekend`) | Сокращение объёма: ядро (бронь, конфликты, очередь, подбор, отчёт) важнее; серии — в бэклоге |
+| 12 | Хранение заявок в `List<WaitlistEntry>` + счётчик `_nextEntryId` | `Queue<WaitlistEntry>` | Нужен `All()` для показа и удаление конкретной заявки при выдаче |
 
 ## 12. Кто за что отвечает
 
